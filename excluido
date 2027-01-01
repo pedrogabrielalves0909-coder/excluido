@@ -1,0 +1,3209 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer = Players.LocalPlayer
+local env = getgenv()
+local previousSettings=env.CriminalityHubV67State or env.CriminalityHubV66State or env.CriminalityHubV65State or env.CriminalityHubV64State or env.CriminalityHubV63State or env.CriminalityHubV62State or env.CriminalityHubV61State or env.CriminalityHubV60State or env.CriminalityHubV59State or env.CriminalityHubV58State or env.CriminalityHubV57State or env.CriminalityHubV56State or env.CriminalityHubV55State or env.CriminalityHubV54State or env.CriminalityHubV53State
+local oldLibrary=env.Library
+local wasOldHub=env.CriminalityHubV5Cleanup~=nil or env.CriminalityHubV51Cleanup~=nil or env.CriminalityHubV52Cleanup~=nil or env.CriminalityHubV53Cleanup~=nil or env.CriminalityHubV54Cleanup~=nil or env.CriminalityHubV55Cleanup~=nil or env.CriminalityHubV56Cleanup~=nil or env.CriminalityHubV57Cleanup~=nil or env.CriminalityHubV58Cleanup~=nil or env.CriminalityHubV59Cleanup~=nil or env.CriminalityHubV60Cleanup~=nil or env.CriminalityHubV61Cleanup~=nil or env.CriminalityHubV62Cleanup~=nil or env.CriminalityHubV63Cleanup~=nil or env.CriminalityHubV64Cleanup~=nil or env.CriminalityHubV65Cleanup~=nil or env.CriminalityHubV66Cleanup~=nil or env.CriminalityHubV67Cleanup~=nil
+if env.CriminalityHubV5Cleanup then pcall(env.CriminalityHubV5Cleanup) end
+if env.CriminalityHubV51Cleanup then pcall(env.CriminalityHubV51Cleanup) end
+if env.CriminalityHubV52Cleanup then pcall(env.CriminalityHubV52Cleanup) end
+if env.CriminalityHubV53Cleanup then pcall(env.CriminalityHubV53Cleanup) end
+if env.CriminalityHubV54Cleanup then pcall(env.CriminalityHubV54Cleanup) end
+if env.CriminalityHubV55Cleanup then pcall(env.CriminalityHubV55Cleanup) end
+if env.CriminalityHubV56Cleanup then pcall(env.CriminalityHubV56Cleanup) end
+if env.CriminalityHubV57Cleanup then pcall(env.CriminalityHubV57Cleanup) end
+if env.CriminalityHubV58Cleanup then pcall(env.CriminalityHubV58Cleanup) end
+if env.CriminalityHubV59Cleanup then pcall(env.CriminalityHubV59Cleanup) end
+if env.CriminalityHubV60Cleanup then pcall(env.CriminalityHubV60Cleanup) end
+if env.CriminalityHubV61Cleanup then pcall(env.CriminalityHubV61Cleanup) end
+if env.CriminalityHubV62Cleanup then pcall(env.CriminalityHubV62Cleanup) end
+if env.CriminalityHubV63Cleanup then pcall(env.CriminalityHubV63Cleanup) end
+if env.CriminalityHubV64Cleanup then pcall(env.CriminalityHubV64Cleanup) end
+if env.CriminalityHubV65Cleanup then pcall(env.CriminalityHubV65Cleanup) end
+if env.CriminalityHubV66Cleanup then pcall(env.CriminalityHubV66Cleanup) end
+if env.CriminalityHubV67Cleanup then pcall(env.CriminalityHubV67Cleanup) end
+if wasOldHub and type(oldLibrary)=="table" and type(oldLibrary.Unload)=="function" then pcall(function() oldLibrary:Unload() end) end
+local Library = loadstring(game:HttpGet("https://cdn.rblxscripts.net/ui-libraries/linoria/345e843a16669341.lua"))()
+local Window = Library:CreateWindow({Title="Criminality Hub V6.7 | Visuals",Center=true,AutoShow=true,TabPadding=1})
+local S = {}
+env.CriminalityHubV67State=S
+local function toggle(g,k,t,d,tip)
+if k~="adminAutoExit" and k~="lockpickEnabled" and previousSettings and type(previousSettings[k])=="boolean" then d=previousSettings[k] end
+S[k]=d
+g:AddToggle(k,{Text=t,Default=d,Tooltip=tip,Callback=function(v) S[k]=v end})
+end
+local function slider(g,k,t,d,lo,hi,round)
+if previousSettings and type(previousSettings[k])=="number" then d=math.clamp(previousSettings[k],lo,hi) end
+S[k]=d
+g:AddSlider(k,{Text=t,Default=d,Min=lo,Max=hi,Rounding=round or 0,Callback=function(v) S[k]=v end})
+end
+local function drop(g,k,t,values,index)
+if previousSettings then for i,v in ipairs(values) do if v==previousSettings[k] then index=i break end end end
+S[k]=values[index]
+g:AddDropdown(k,{Text=t,Values=values,Default=index,Callback=function(v) S[k]=v end})
+end
+local function color(g,k,t,d)
+if previousSettings and typeof(previousSettings[k])=="Color3" then d=previousSettings[k] end
+S[k]=d
+g:AddLabel(t):AddColorPicker(k,{Default=d,Title=t,Callback=function(v) S[k]=v end})
+end
+local A=Window:AddTab("Aim")
+local a=A:AddLeftGroupbox("Configurações de mira")
+toggle(a,"aim","Aim Assist",false)
+slider(a,"sx","Smoothness X",12,1,40)
+slider(a,"sy","Smoothness Y",12,1,40)
+slider(a,"strength","Força da assistência (%)",60,0,100)
+slider(a,"follow","Velocidade acompanhamento",12,1,40)
+slider(a,"fov","FOV (raio px)",140,20,650)
+slider(a,"range","Alcance máximo (studs)",350,25,2000)
+slider(a,"sensitivity","Sensibilidade",100,10,250)
+slider(a,"intensity","Intensidade (%)",70,0,100)
+local b=A:AddRightGroupbox("Seleção e ativação")
+drop(b,"part","Parte do corpo",{"Head","UpperTorso","LowerTorso","HumanoidRootPart"},1)
+b:AddLabel("R6: Upper/LowerTorso usam pontos distintos do Torso.",true)
+drop(b,"priority","Prioridade",{"Perto do centro","Menor distância","Menor vida"},1)
+toggle(b,"aimTeam","Ignorar aliados",true)
+toggle(b,"aimFriends","Ignorar amigos",true)
+toggle(b,"aimLOS","Somente visíveis",true)
+toggle(b,"aimReleaseOnDown","Soltar alvo ao derrubar/matar",true,"Solta a mira, limpa a predição e exige um novo acionamento da tecla.")
+drop(b,"activation","Ativação",{"Hold","Toggle"},1)
+S.key="MouseButton2"
+b:AddInput("ActivationKey",{Text="Tecla / MouseButton2",Default="MouseButton2",Finished=true,Callback=function(v) S.key=v end})
+toggle(b,"showFov","Mostrar círculo FOV",true)
+toggle(b,"fovFollowCursor","FOV segue o cursor em 3ª pessoa",true,"Em primeira pessoa ou com mouse travado no centro, mantém o círculo centralizado.")
+toggle(b,"targetMarker","Marcador de alvo",true)
+toggle(b,"targetInfo","Informações do alvo",true)
+local c=A:AddLeftGroupbox("Suavização e estabilidade")
+toggle(c,"adaptive","Suavização adaptativa",true)
+toggle(c,"antiJerk","Reduzir movimentos bruscos",true)
+toggle(c,"stabilize","Estabilização da câmera",true)
+slider(c,"maxTurn","Velocidade máxima (graus/s)",180,20,720)
+slider(c,"response","Resposta (%)",70,5,100)
+slider(c,"aimRate","Frequência de seleção (Hz)",30,5,60)
+do
+local predGroup=A:AddLeftGroupbox("Movement Prediction")
+toggle(predGroup,"predOn","Ativar predição de movimento",false)
+slider(predGroup,"predStrength","Intensidade (%)",60,0,100)
+slider(predGroup,"predHorizon","Antecipação (ms)",100,0,250)
+slider(predGroup,"predHorizontal","Predição horizontal (%)",100,0,200)
+slider(predGroup,"predVertical","Predição vertical (%)",35,0,200)
+toggle(predGroup,"predAdaptive","Predição adaptativa",true)
+slider(predGroup,"predSmooth","Suavização (%)",50,0,100)
+slider(predGroup,"predLatency","Compensação de latência (ms)",0,0,200)
+toggle(predGroup,"predMarker","Mostrar posição prevista",true)
+color(predGroup,"predColor","Cor do ponto previsto",Color3.fromRGB(80,235,210))
+predGroup:AddLabel("Predição usa a velocidade do alvo. Latência é manual; não muda o disparo.",true)
+end
+local d=A:AddRightGroupbox("Visual da mira")
+color(d,"fovColor","Cor FOV",Color3.fromRGB(120,175,255))
+slider(d,"fovThickness","Espessura",2,1,6)
+slider(d,"fovAlpha","Transparência (%)",15,0,100)
+slider(d,"sides","Quantidade de lados",48,12,96)
+color(d,"markerColor","Cor do marcador",Color3.fromRGB(255,220,100))
+slider(d,"markerSize","Tamanho marcador",7,2,20)
+local recoil=A:AddRightGroupbox("Controle de recuo")
+toggle(recoil,"recoilOn","Ativar controle de recuo",false)
+slider(recoil,"recoilStrength","Intensidade (1–100%)",50,1,100)
+toggle(recoil,"recoilStatus","Mostrar estado do recuo",true)
+recoil:AddLabel("Compensa o recuo da câmera do controlador compartilhado das armas. Não altera dano, munição ou dispersão.",true)
+local Extras=Window:AddTab("Extras")
+local eh=Extras:AddLeftGroupbox("Hit Marker")
+local hitPresets={"Original","Bolha","Pop seco","Clique","Metal","Cyber","Cristal","Retro 8-bit","Gota","Laser","Sino curto","Madeira","Impacto grave"}
+toggle(eh,"hitSound","Ativar som personalizado de acerto",true)
+drop(eh,"hitPreset","Som de hit",hitPresets,2)
+slider(eh,"hitVolume","Volume (%)",75,0,100)
+slider(eh,"hitPitch","Velocidade / pitch (%)",100,50,200)
+toggle(eh,"hitReplace","Substituir som original quando carregado",true)
+toggle(eh,"hitHeadSeparate","Som diferente para headshot",false)
+drop(eh,"hitHeadPreset","Som headshot",hitPresets,5)
+toggle(eh,"hitVisual","Marcador visual",true)
+drop(eh,"hitStyle","Formato de hit marker",{"X","Cruz","Anel","Diamante"},1)
+slider(eh,"hitSize","Tamanho",10,3,40)
+slider(eh,"hitGap","Espaçamento",4,0,20)
+slider(eh,"hitWidth","Espessura",2,1,7)
+slider(eh,"hitDuration","Duração (ms)",220,80,1000)
+slider(eh,"hitAlpha","Transparência (%)",0,0,100)
+toggle(eh,"hitFade","Fade suave",true)
+color(eh,"hitColor","Cor hit",Color3.fromRGB(255,255,255))
+color(eh,"hitHeadColor","Cor headshot",Color3.fromRGB(255,92,105))
+local hitPreview,tracePreview
+eh:AddButton({Text="Testar som e marcador",Func=function() if hitPreview then hitPreview() end end})
+local et=Extras:AddRightGroupbox("Bullet Tracer")
+toggle(et,"shotTracer","Ativar linha do disparo",true)
+color(et,"shotTracerColor","Cor da linha",Color3.fromRGB(115,208,255))
+toggle(et,"shotTracerRGB","RGB / Rainbow",false)
+slider(et,"shotTracerWidth","Espessura (studs)",.08,.02,.8,2)
+slider(et,"shotTracerTime","Duração (segundos)",.45,.05,3,2)
+slider(et,"shotTracerAlpha","Transparência (%)",8,0,100)
+slider(et,"shotTracerRange","Alcance visual",700,25,2000)
+toggle(et,"shotTracerFade","Desaparecer suavemente",true)
+drop(et,"shotTracerDirection","Direção visual",{"Centro da câmera","Cursor","Direção do cano"},1)
+et:AddButton({Text="Testar linha sem atirar",Func=function() if tracePreview then tracePreview() end end})
+et:AddLabel("Efeito visual local. O caminho é estimado pela câmera/cano; não altera o tiro real.",true)
+local ev=Extras:AddRightGroupbox("ViewModel Color")
+toggle(ev,"viewColorOn","Colorir somente as mãos",true)
+drop(ev,"viewPreset","Preset",{"Azul bebê","Roxo","Rosa","Verde","Vermelho","Branco","Preto","Personalizado","RGB"},1)
+color(ev,"viewColor","Cor personalizada",Color3.fromRGB(120,205,255))
+toggle(ev,"viewSeparate","Cores independentes",false)
+color(ev,"viewLeft","Mão esquerda",Color3.fromRGB(125,210,255))
+color(ev,"viewRight","Mão direita",Color3.fromRGB(125,210,255))
+slider(ev,"viewRGBSpeed","Velocidade RGB",20,1,100)
+ev:AddLabel("Somente os braços visíveis do ViewModel da câmera; sem mudança de FOV, posição, textura do mapa ou personagem real.",true)
+local antiLagVisual={status="Desativado",suspended=false,performance=false}
+do
+local fps=Window:AddTab("FPS Boost")
+local graphics=fps:AddLeftGroupbox("Gráficos")
+local function graphicsToggle(key,name)
+local initial=previousSettings and previousSettings[key]==true or false
+S[key]=initial
+graphics:AddToggle(key,{Text=name,Default=initial,Callback=function(v)
+S[key]=v
+antiLagVisual.suspended=false
+end})
+end
+graphicsToggle("antiLagOn","AntiLag (visual de massinha)")
+graphicsToggle("fpsNoShadows","No Shadows")
+graphicsToggle("fpsNoReflections","No Reflections")
+graphicsToggle("fpsLowParticles","Low Particles")
+graphicsToggle("fpsLowEffects","Low Effects")
+graphicsToggle("fpsWhiteWeapons","White Weapons (armas brancas)")
+graphics:AddButton({Text="Verificar armas brancas",Func=function()
+Library:Notify(antiLagVisual.weaponStatus or "White Weapons desativado.",3)
+end})
+graphics:AddLabel("Personalizado: opções independentes. White Weapons clareia armas nas mãos, nas costas, na sua mochila e no chão, preservando mãos e efeitos.",true)
+local perf=fps:AddRightGroupbox("Desempenho")
+local function perfToggle(key,name)
+local initial=previousSettings and previousSettings[key]==true or false
+S[key]=initial
+perf:AddToggle(key,{Text=name,Default=initial,Callback=function(v)
+S[key]=v
+antiLagVisual.suspended=false
+end})
+end
+perfToggle("fpsPerformance","Performance Mode")
+slider(perf,"fpsUpdateLimit","Limite visual do menu (Hz)",12,5,30)
+perf:AddLabel("Reduz a frequência de atualização dos elementos visuais do menu.",true)
+local presets=fps:AddLeftGroupbox("Presets")
+local values={"Personalizado","Low","Medium","Extreme"}
+local default=1
+if previousSettings then
+for i,v in ipairs(values) do if previousSettings.fpsPreset==v then default=i break end end
+end
+S.fpsPreset=values[default]
+presets:AddDropdown("fpsPreset",{Text="Preset de desempenho",Values=values,Default=default,Callback=function(v)
+S.fpsPreset=v
+antiLagVisual.suspended=false
+end})
+presets:AddLabel("Low: leve | Medium: equilibrado | Extreme: massinha + armas brancas + otimizações. Nos presets, os controles individuais ficam reservados ao modo Personalizado.",true)
+presets:AddButton({Text="Restore Graphics",Func=function()
+antiLagVisual.suspended=true
+Library:Notify("Restaurando gráficos e taxa visual originais. Configurações salvas preservadas.",4)
+end})
+presets:AddButton({Text="Reaplicar configuração",Func=function()
+antiLagVisual.suspended=false
+Library:Notify("FPS Boost: configuração reaplicada.",3)
+end})
+presets:AddButton({Text="Verificar FPS Boost",Func=function()
+Library:Notify(antiLagVisual.status,4)
+end})
+local mon=fps:AddRightGroupbox("Monitor e benchmark")
+toggle(mon,"fpsCounter","FPS Counter",false)
+toggle(mon,"fpsFrameTime","Frame Time (ms)",false)
+mon:AddLabel("Benchmark: restaure os gráficos, meça antes, escolha as otimizações e meça depois no mesmo local.",true)
+mon:AddButton({Text="Medir FPS antes (5s)",Func=function()
+if antiLagVisual.beginBenchmark then antiLagVisual.beginBenchmark("before") end
+end})
+mon:AddButton({Text="Medir FPS depois (5s)",Func=function()
+if antiLagVisual.beginBenchmark then antiLagVisual.beginBenchmark("after") end
+end})
+mon:AddButton({Text="Resultado do benchmark",Func=function()
+if antiLagVisual.showBenchmark then antiLagVisual.showBenchmark() end
+end})
+end
+local E=Window:AddTab("ESP")
+local e=E:AddLeftGroupbox("Visuals")
+toggle(e,"esp","Ativar ESP 2D",true)
+toggle(e,"box","Box ESP",true)
+drop(e,"boxStyle","Estilo box",{"2D Box","3D Box","Corner Box","Dynamic Box"},1)
+toggle(e,"fill","Fill",false)
+slider(e,"thickness","Espessura",2,1,6)
+slider(e,"fillAlpha","Transparência preenchimento",65,0,100)
+toggle(e,"outline","Outline",true)
+toggle(e,"glow","Glow visual",false)
+toggle(e,"skeleton","Skeleton",true)
+toggle(e,"name","Name",true)
+toggle(e,"health","Barra de vida",true)
+toggle(e,"healthPct","Vida %",true)
+toggle(e,"distance","Distance",true)
+local f=E:AddRightGroupbox("Filtros e desempenho")
+toggle(f,"hideTeam","Ocultar aliados",true)
+toggle(f,"hideFriends","Ocultar amigos",false)
+toggle(f,"hideDead","Ocultar mortos",true)
+toggle(f,"visibleOnly","Somente visíveis",false)
+slider(f,"maxDist","Distância máxima",1500,25,5000)
+slider(f,"minDist","Distância mínima",0,0,250)
+slider(f,"fadeDist","Início do fade",1200,0,5000)
+toggle(f,"performance","Performance mode",false)
+slider(f,"espRate","Update rate (Hz)",30,5,60)
+local g=E:AddRightGroupbox("Head ESP")
+toggle(g,"headCircle","Head Circle",false)
+toggle(g,"headDot","Head Dot",false)
+toggle(g,"headOutline","Head Outline",false)
+toggle(g,"headGlow","Head Glow",false)
+slider(g,"headSize","Head Size",8,2,35)
+slider(g,"headThickness","Head Thickness",2,1,6)
+color(g,"headColor","Head Color",Color3.fromRGB(255,240,120))
+local H=Window:AddTab("Highlight")
+local ha=H:AddLeftGroupbox("Ativação e filtros")
+toggle(ha,"highlight","Ativar Highlight",true)
+toggle(ha,"through","Através de paredes",true)
+toggle(ha,"hlHideTeam","Ocultar aliados",false)
+toggle(ha,"hlHideFriends","Ocultar amigos",false)
+toggle(ha,"hlHideDead","Ocultar mortos",true)
+slider(ha,"hlRange","Distância máxima",2500,25,5000)
+toggle(ha,"hlFade","Fade por distância",false)
+slider(ha,"hlFadeStart","Início do fade (studs)",1800,0,5000)
+toggle(ha,"hlMarker","Marcador 3D alternativo",false)
+ha:AddLabel("Independente do ESP 2D e dos filtros de visibilidade. Respawn automático.",true)
+local hs=H:AddRightGroupbox("Preenchimento e contorno")
+toggle(hs,"hlFill","Preenchimento",true)
+slider(hs,"hlFillAlpha","Transparência preenchimento (%)",35,0,100)
+toggle(hs,"hlOutline","Contorno",true)
+slider(hs,"hlOutlineAlpha","Transparência contorno (%)",0,0,100)
+toggle(hs,"hlPulse","Pulsar preenchimento",false)
+slider(hs,"hlPulseSpeed","Velocidade pulso",2,1,10)
+toggle(hs,"hlSameOutline","Contorno segue a cor",false)
+color(hs,"hlColor","Cor preenchimento",Color3.fromRGB(255,85,75))
+color(hs,"hlOutlineColor","Cor contorno",Color3.fromRGB(255,255,255))
+local hc=H:AddLeftGroupbox("Modos de cor")
+drop(hc,"hlMode","Modo",{"Personalizado","Equipe","Visibilidade","RGB","Rainbow"},1)
+color(hc,"hlEnemy","Cor inimigo",Color3.fromRGB(255,70,85))
+color(hc,"hlTeam","Cor aliado",Color3.fromRGB(75,220,130))
+color(hc,"hlVisible","Cor visível",Color3.fromRGB(70,240,140))
+color(hc,"hlOccluded","Cor oculto",Color3.fromRGB(255,75,105))
+slider(hc,"hlRainbowSpeed","Velocidade RGB/Rainbow",20,1,100)
+-- Aba Info removida. Os recursos exclusivos ficam desativados mesmo se estavam ligados na versão anterior.
+for _,key in ipairs({"direction","offscreen","tracer","weapon","tool","armor","team","enemy","friend","pid","alive","dead","spectator","movement","status"}) do S[key]=false end
+
+local skinBrowser=(function()
+local B={count=0,weaponCount=0,current="Nenhuma",openNow=false}
+local byWeapon,entries={},{}
+local root,host,title,detail,search,list,equipButton,selected
+local original=nil
+local palette={base=Color3.fromRGB(22,25,32),surface=Color3.fromRGB(35,39,49),border=Color3.fromRGB(67,77,93),text=Color3.fromRGB(239,245,255),muted=Color3.fromRGB(166,183,203),accent=Color3.fromRGB(125,209,255)}
+local profiles,modified={},{}
+local activeTool,activeProfile,plan
+local nextUpdate=0
+B.applied="Original" B.parts=0 B.queued=0
+local function held()
+local ch=LocalPlayer.Character
+return ch and ch:FindFirstChildOfClass("Tool")
+end
+local function restoreEquipped()
+for obj,props in pairs(modified) do
+if obj.Parent then for k,r in pairs(props) do pcall(function() if obj[k]==r.value then obj[k]=r.original end end) end end
+end
+modified={} activeTool=nil activeProfile=nil plan=nil
+B.applied="Original" B.parts=0
+end
+local function geometry(p)
+if not p:IsA("BasePart") then return nil end
+local n=string.lower(p.Name)
+if n:find("bullet",1,true) or n:find("sight",1,true) or n:find("hitbox",1,true) or n:find("souvenir",1,true) or n:find("muzzle",1,true) then return nil end
+if p:IsA("MeshPart") then return p.Name..":Mesh:"..p.MeshId,p end
+local m=p:FindFirstChildOfClass("SpecialMesh")
+if m then return p.Name..":Special:"..m.MeshId,m end
+end
+local function nativePlan(model,tool)
+local source,target={},{}
+for _,p in ipairs(model:GetDescendants()) do
+local key,mesh=geometry(p)
+if key then
+if source[key] then return nil,"Peças repetidas; use apenas a prévia." end
+source[key]={part=p,mesh=mesh}
+end
+end
+for _,p in ipairs(tool:GetDescendants()) do
+local key,mesh=geometry(p)
+if key then
+if target[key] then return nil,"Peças repetidas; use apenas a prévia." end
+target[key]={part=p,mesh=mesh}
+end
+end
+local out={} local total=0
+local function prop(a,b,k) table.insert(out,{obj=a,key=k,value=b[k]}) end
+for key,s in pairs(source) do
+local t=target[key]
+if not t then return nil,"Esta skin altera a geometria da arma: disponível apenas para prévia." end
+total=total+1
+for _,k in ipairs({"Color","Material","MaterialVariant","Reflectance"}) do prop(t.part,s.part,k) end
+if t.mesh:IsA("MeshPart") then prop(t.mesh,s.mesh,"TextureID")
+else prop(t.mesh,s.mesh,"TextureId") prop(t.mesh,s.mesh,"VertexColor") end
+local sa=s.part:FindFirstChildOfClass("SurfaceAppearance")
+local ta=t.part:FindFirstChildOfClass("SurfaceAppearance")
+if (sa~=nil)~=(ta~=nil) then return nil,"Esta skin requer uma aparência de superfície diferente." end
+if sa and ta then
+for _,k in ipairs({"ColorMap","NormalMap","RoughnessMap","MetalnessMap","AlphaMode"}) do
+if sa[k]~=ta[k] then return nil,"Esta skin usa mapas de superfície diferentes; prévia apenas." end
+end
+prop(ta,sa,"Color")
+end
+end
+for key in pairs(target) do if not source[key] then return nil,"O modelo da arma não corresponde à prévia oficial." end end
+if total==0 then return nil,"Nenhuma peça visual compatível encontrada." end
+return out,total
+end
+local function applyPlan(items)
+for _,entry in ipairs(items) do
+local obj,k,v=entry.obj,entry.key,entry.value
+if not obj.Parent then return false end
+local props=modified[obj] or {} modified[obj]=props
+local current=obj[k]
+local record=props[k]
+if not record then record={original=current,value=current} props[k]=record
+elseif current~=record.value then record.original=current end
+if current~=v then
+local ok=pcall(function() obj[k]=v end)
+if not ok or obj[k]~=v then return false end
+end
+record.value=v
+end
+return true
+end
+B.update=function(force)
+if antiLagVisual.whiteWeapons then
+B.last="White Weapons ativo; desative para aplicar a skin."
+return false
+end
+local now=os.clock() if not force and now<nextUpdate then return end nextUpdate=now+.35
+local tool=held() local profile=tool and profiles[tool.Name]
+if tool~=activeTool or profile~=activeProfile then
+restoreEquipped()
+if not tool or not profile then return end
+if not profile.model then profiles[tool.Name]=nil B.last="Prévia não está mais disponível." return false end
+local ok,p,count=pcall(nativePlan,profile.model,tool)
+if not ok or not p then
+profiles[tool.Name]=nil B.last=ok and count or "A aparência não é compatível."
+Library:Notify(B.last,4) return false
+end
+activeTool=tool activeProfile=profile plan=p B.parts=count
+end
+if not plan then return end
+local ok,applied=pcall(applyPlan,plan)
+if not ok or not applied then
+if tool then profiles[tool.Name]=nil end
+restoreEquipped() B.last="Não foi possível aplicar todos os componentes; visual original restaurado."
+Library:Notify(B.last,4) return false
+end
+B.applied=profile.weapon.." / "..profile.name B.last="Aplicada localmente" return true
+end
+B.reset=function()
+restoreEquipped()
+for _,profile in pairs(profiles) do if profile.model then profile.model:Destroy() end end
+profiles={} B.queued=0 B.last="Visual original restaurado"
+Library:Notify(B.last,3)
+end
+B.equipCurrent=function()
+local e=selected
+local m=e and e.viewport and e.viewport:FindFirstChildOfClass("Model")
+if not m then Library:Notify("Selecione uma skin oficial primeiro.",3) return false end
+local tool=held()
+local okClone,copy=pcall(function() return m:Clone() end)
+if not okClone or not copy then Library:Notify("Não foi possível copiar a prévia.",3) return false end
+local previous=profiles[e.weapon]
+local profile={model=copy,weapon=e.weapon,name=e.name,id=e.id}
+if previous and previous.model then previous.model:Destroy() end
+profiles[e.weapon]=profile B.queued=0
+for _ in pairs(profiles) do B.queued=B.queued+1 end
+if tool and tool.Name==e.weapon then
+if B.update(true) then
+Library:Notify("Skin local: "..e.name.." · "..tostring(B.parts).." peças.",4)
+B.close() return true
+end
+if detail then detail.Text=B.last or "Esta skin não pode ser aplicada; use a prévia." end
+return false
+end
+if detail then detail.Text="Selecionada. Equipe "..e.weapon.." para testar a compatibilidade." end
+Library:Notify("Skin local selecionada para "..e.weapon..".",4) return true
+end
+local function scan()
+byWeapon={} entries={}
+local pg=LocalPlayer:FindFirstChild("PlayerGui")
+local core=pg and pg:FindFirstChild("CoreGUI")
+local seen={}
+if core then
+for _,card in ipairs(core:GetDescendants()) do
+if card:IsA("Frame") then
+local label=card:FindFirstChild("SkinName")
+local vp=label and card:FindFirstChildOfClass("ViewportFrame")
+local model=vp and vp:FindFirstChildOfClass("Model")
+if label and label:IsA("TextLabel") and model and vp.CurrentCamera then
+local key=model.Name.."/"..card.Name
+if not seen[key] then
+local name=label.Text~="" and label.Text or card.Name
+local e={weapon=model.Name,name=name,id=card.Name,viewport=vp,card=card}
+seen[key]=true
+byWeapon[e.weapon]=byWeapon[e.weapon] or {}
+table.insert(byWeapon[e.weapon],e) table.insert(entries,e)
+end
+end
+end
+end
+end
+table.sort(entries,function(x,y) if x.weapon==y.weapon then if x.name==y.name then return x.id<y.id end return x.name<y.name end return x.weapon<y.weapon end)
+local names={"Todas as armas com prévia"}
+for k,items in pairs(byWeapon) do
+table.sort(items,function(x,y) if x.name==y.name then return x.id<y.id end return x.name<y.name end)
+table.insert(names,k)
+end
+table.sort(names,function(x,y) if x=="Todas as armas com prévia" then return y~=x elseif y=="Todas as armas com prévia" then return false end return x<y end)
+B.count=#entries B.weaponCount=#names-1 B.names=names
+return names
+end
+local function restore()
+if not original then return end
+local old=original original=nil
+local v=old.viewport
+if v and v.Parent then
+if old.parent and old.parent.Parent then
+pcall(function()
+v.Parent=old.parent
+v.Size=old.size v.Position=old.position v.AnchorPoint=old.anchor
+v.Visible=old.visible v.BackgroundTransparency=old.transparency v.ZIndex=old.z
+end)
+else
+pcall(function() v:Destroy() end)
+end
+end
+B.current="Nenhuma" B.source=nil selected=nil
+end
+B.close=function()
+restore()
+if root then root:Destroy() root=nil end
+host=nil title=nil detail=nil search=nil list=nil equipButton=nil selected=nil B.openNow=false
+end
+local function make(class,parent,props)
+local o=Instance.new(class)
+for k,v in pairs(props or {}) do o[k]=v end
+o.Parent=parent
+return o
+end
+local function text(parent,label,size,pos,fontSize,color)
+return make("TextLabel",parent,{Text=label,Size=size,Position=pos,BackgroundTransparency=1,TextColor3=color or palette.text,Font=Enum.Font.Gotham,TextSize=fontSize,TextXAlignment=Enum.TextXAlignment.Left,TextWrapped=true})
+end
+local function round(o,n) make("UICorner",o,{CornerRadius=UDim.new(0,n or 6)}) end
+local function button(parent,label,size,pos)
+local o=make("TextButton",parent,{Text=label,Size=size,Position=pos,BackgroundColor3=palette.surface,BorderSizePixel=0,TextColor3=palette.text,TextSize=13,Font=Enum.Font.GothamMedium,AutoButtonColor=true})
+round(o,5) return o
+end
+local function show(e)
+if not e or not host or not e.viewport or not e.viewport.Parent or not e.viewport.CurrentCamera then
+if detail then detail.Text="Prévia indisponível. Atualize o catálogo." end return
+end
+if original and original.viewport==e.viewport then return end
+restore()
+local v=e.viewport
+original={viewport=v,parent=v.Parent,size=v.Size,position=v.Position,anchor=v.AnchorPoint,visible=v.Visible,transparency=v.BackgroundTransparency,z=v.ZIndex}
+local ok=pcall(function()
+v.Parent=host v.Size=UDim2.fromScale(1,1) v.Position=UDim2.fromScale(0,0)
+v.AnchorPoint=Vector2.new(0,0) v.Visible=true v.BackgroundTransparency=1 v.ZIndex=3
+end)
+if not ok then restore() detail.Text="Não foi possível exibir a prévia." return end
+title.Text=e.weapon.." — "..e.name
+detail.Text="Skin oficial · "..e.id.."\nAparência local, sem desbloqueio no inventário."
+B.current=e.weapon.." / "..e.name B.source=e.id selected=e
+end
+local function open(weapon,wanted)
+B.close() scan()
+weapon=weapon or "Todas as armas com prévia"
+local candidates=weapon=="Todas as armas com prévia" and entries or byWeapon[weapon]
+if not candidates or #candidates==0 then Library:Notify("Nenhuma prévia oficial carregada para esta arma.",4) return end
+local pg=LocalPlayer:FindFirstChild("PlayerGui")
+if not pg then return end
+root=make("ScreenGui",pg,{Name="CriminalityHubV67OfficialSkinPreview",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=80,ZIndexBehavior=Enum.ZIndexBehavior.Sibling})
+local panel=make("Frame",root,{AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.new(.88,0,.72,0),BackgroundColor3=palette.base,BorderSizePixel=0})
+round(panel,10)
+make("UISizeConstraint",panel,{MaxSize=Vector2.new(720,470),MinSize=Vector2.new(300,280)})
+make("UIStroke",panel,{Color=palette.border,Thickness=1})
+text(panel,"SKINS OFICIAIS",UDim2.new(1,-110,0,30),UDim2.fromOffset(16,8),19,palette.accent)
+text(panel,tostring(#candidates).." prévias · "..weapon,UDim2.new(1,-110,0,20),UDim2.fromOffset(16,39),12,palette.muted)
+local close=button(panel,"Fechar  ×",UDim2.fromOffset(88,30),UDim2.new(1,-100,0,12))
+close.Activated:Connect(B.close)
+search=make("TextBox",panel,{Position=UDim2.fromOffset(14,68),Size=UDim2.new(.38,-14,0,32),BackgroundColor3=palette.surface,TextColor3=palette.text,PlaceholderColor3=palette.muted,PlaceholderText="Buscar skin ou arma",Text="",TextSize=13,Font=Enum.Font.Gotham,ClearTextOnFocus=false,BorderSizePixel=0})
+round(search,5)
+list=make("ScrollingFrame",panel,{Position=UDim2.fromOffset(14,108),Size=UDim2.new(.38,-14,1,-122),BackgroundColor3=palette.surface,BorderSizePixel=0,ScrollBarThickness=4,CanvasSize=UDim2.fromOffset(0,0),AutomaticCanvasSize=Enum.AutomaticSize.Y,ScrollingDirection=Enum.ScrollingDirection.Y})
+round(list,5)
+make("UIListLayout",list,{Padding=UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder})
+make("UIPadding",list,{PaddingTop=UDim.new(0,6),PaddingBottom=UDim.new(0,6),PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,6)})
+title=text(panel,"Selecione uma skin",UDim2.new(.60,-10,0,34),UDim2.new(.4,0,0,64),17,palette.text)
+host=make("Frame",panel,{Position=UDim2.new(.40,0,0,108),Size=UDim2.new(.60,-14,1,-224),BackgroundColor3=Color3.fromRGB(17,20,26),BorderSizePixel=0,ClipsDescendants=true})
+round(host,7)
+detail=text(panel,"Visualização oficial do jogo",UDim2.new(.60,-14,0,45),UDim2.new(.40,0,1,-110),12,palette.muted)
+detail.TextYAlignment=Enum.TextYAlignment.Top
+equipButton=button(panel,"EQUIPAR (LOCAL)",UDim2.new(.60,-14,0,38),UDim2.new(.40,0,1,-54))
+equipButton.BackgroundColor3=Color3.fromRGB(27,151,86)
+equipButton.TextColor3=Color3.fromRGB(255,255,255)
+equipButton.Activated:Connect(B.equipCurrent)
+local function reloadList()
+if not list or not search then return end
+for _,child in ipairs(list:GetChildren()) do if child:IsA("TextButton") then child:Destroy() end end
+local q=string.lower(search.Text)
+local index=0
+for _,e in ipairs(candidates) do
+if q=="" or string.find(string.lower(e.weapon.." "..e.name.." "..e.id),q,1,true) then
+index=index+1
+local btn=button(list,weapon=="Todas as armas com prévia" and (e.weapon.." · "..e.name) or e.name,UDim2.new(1,0,0,32),UDim2.fromOffset(0,0))
+btn.LayoutOrder=index btn.TextTruncate=Enum.TextTruncate.AtEnd
+btn.Activated:Connect(function() show(e) end)
+end
+end
+end
+search:GetPropertyChangedSignal("Text"):Connect(reloadList)
+reloadList()
+B.openNow=true
+local first=candidates[1]
+if wanted then for _,e in ipairs(candidates) do if e.id==wanted or e.name==wanted then first=e break end end end
+show(first)
+end
+B.open=open
+B.scan=scan
+scan()
+return B
+end)()
+env.CriminalityHubV67SkinBrowser=skinBrowser
+do
+local Skin=Window:AddTab("Skin Changer")
+local sk=Skin:AddLeftGroupbox("Skins originais do jogo")
+local weaponNames=skinBrowser.names
+drop(sk,"officialSkinWeapon","Selecionar arma",weaponNames,1)
+sk:AddButton({Text="Abrir prévias oficiais",Func=function() skinBrowser.open(S.officialSkinWeapon) end})
+sk:AddButton({Text="Prévias da arma equipada",Func=function()
+local ch=LocalPlayer.Character local tool=ch and ch:FindFirstChildOfClass("Tool")
+if tool then skinBrowser.open(tool.Name) else Library:Notify("Equipe uma arma primeiro.",3) end
+end})
+sk:AddButton({Text="Ver catálogo completo / atualizar",Func=function() skinBrowser.open("Todas as armas com prévia") end})
+sk:AddLabel(tostring(skinBrowser.count).." skins oficiais em "..tostring(skinBrowser.weaponCount).." armas com prévia carregada.",true)
+local sc=Skin:AddRightGroupbox("Visualização local")
+sc:AddLabel("Busca por arma, nome ou ID. Utilize as prévias 3D originais do Criminality, inclusive das skins que não possui.",true)
+sc:AddButton({Text="Fechar prévia",Func=function() skinBrowser.close() end})
+sc:AddButton({Text="Restaurar visual original",Func=function() skinBrowser.reset() end})
+sc:AddLabel("Equipar (local) aplica o acabamento oficial só à arma compatível. Modelos diferentes ficam apenas em prévia. Nenhum desbloqueio no inventário.",true)
+end
+local WT=Window:AddTab("World")
+local w=WT:AddLeftGroupbox("Objetos do mapa")
+toggle(w,"worldMaster","Ativar World ESP",true)
+for _,item in ipairs({{"worldItems","Item ESP",true},{"worldLoot","Loot ESP",true},{"worldVehicle","Vehicle ESP",false},{"worldDoor","Door ESP",false},{"worldContainer","Container ESP",false},{"worldObjective","Objective ESP",false},{"worldNPC","NPC ESP",false},{"worldMoney","Money / ATM ESP",true},{"worldDrop","Drop ESP",true},{"worldLocation","Location / lojas ESP",true}}) do toggle(w,item[1],item[2],item[3]) end
+toggle(w,"worldSpawns","Spawns de jogadores",false)
+w:AddLabel("Itens e drops só aparecem quando realmente existem. Cofres e registradoras são controlados em Safe ESP.",true)
+local wv=WT:AddRightGroupbox("Visual & alcance")
+toggle(wv,"worldThrough","Texto através de obstáculos",true)
+toggle(wv,"worldLabel","Texto 3D",true)
+toggle(wv,"worldDistance","Mostrar distância",true)
+toggle(wv,"worldStatus","Mostrar contador World ESP",true)
+toggle(wv,"worldBackground","Fundo de texto",true)
+toggle(wv,"worldHighlight","Destacar objetos próximos",false)
+drop(wv,"worldColors","Modo de cor",{"Por categoria","Uma cor"},1)
+slider(wv,"worldRange","Alcance World ESP",700,25,2500)
+slider(wv,"worldLimit","Máximo de marcadores próximos",45,5,120)
+slider(wv,"worldTextSize","Tamanho do texto",13,9,24)
+slider(wv,"worldAlpha","Transparência do texto (%)",0,0,100)
+slider(wv,"worldRefresh","Frequência (Hz)",4,1,10)
+slider(wv,"worldHighlightLimit","Máximo de Highlights World",5,1,10)
+color(wv,"worldColor","Cor global de objetos",Color3.fromRGB(255,210,100))
+local Farm=Window:AddTab("Farm")
+local sa=Farm:AddLeftGroupbox("Cofres e registradoras")
+toggle(sa,"safeMaster","Ativar Safe ESP",true)
+toggle(sa,"safeRegister","Caixas registradoras",true)
+toggle(sa,"safeSmall","Cofres pequenos",true)
+toggle(sa,"safeLarge","Cofres grandes (MediumSafe)",true)
+toggle(sa,"safeClosed","Mostrar fechados",true)
+toggle(sa,"safeOpen","Mostrar abertos / quebrados",true)
+toggle(sa,"safeUnknown","Mostrar estado desconhecido",false)
+slider(sa,"safeRange","Distância máxima (studs)",350,25,2000)
+sa:AddLabel("Status em tempo real: verde = fechado; vermelho = aberto/quebrado. A categoria MediumSafe é o maior cofre presente.",true)
+local sv=Farm:AddRightGroupbox("Visual Safe ESP")
+toggle(sv,"safeLabel","Mostrar texto 3D",true)
+toggle(sv,"safeShowStatus","Mostrar estado",true)
+toggle(sv,"safeDistance","Mostrar distância",true)
+toggle(sv,"safeHighlight","Destacar modelo",true)
+toggle(sv,"safeThrough","Através de obstáculos",true)
+slider(sv,"safeFillAlpha","Transparência preenchimento (%)",76,0,100)
+slider(sv,"safeOutlineAlpha","Transparência contorno (%)",0,0,100)
+slider(sv,"safeLimit","Limite de highlights próximos",10,1,20)
+slider(sv,"safeTextSize","Tamanho texto",13,10,24)
+color(sv,"safeClosedColor","Cor fechado",Color3.fromRGB(60,255,125))
+color(sv,"safeOpenColor","Cor aberto",Color3.fromRGB(255,65,75))
+color(sv,"safeUnknownColor","Cor desconhecido",Color3.fromRGB(185,185,185))
+-- Auto Lockpick dedicado: trabalha apenas no minigame aberto manualmente.
+local lockpickAuto=(function()
+local A={status="Desativado",inputs=0,confirmed=0,failures=0,active=false}
+local group=Farm:AddLeftGroupbox("Auto Lockpick")
+toggle(group,"lockpickEnabled","Ativar Auto Lockpick",false)
+toggle(group,"lockpickStatus","Mostrar progresso",true)
+group:AddLabel("Equipe a Lockpick e inicie o minigame normalmente. O painel acompanha as barras da interface, sem iniciar arrombamentos nem comprar ferramentas.",true)
+local stopAt=env.SNStop or 0
+local activeGui,index,pending,armed,nextClick=nil,1,nil,true,0
+local function visible(ui)
+local obj=ui
+while obj do
+if obj:IsA("GuiObject") and not obj.Visible then return false end
+if obj:IsA("ScreenGui") then return obj.Enabled end
+obj=obj.Parent
+end
+return false
+end
+local function reset()
+activeGui=nil index=1 pending=nil armed=true nextClick=0 A.active=false
+end
+local function click(mf)
+if type(mouse1click)=="function" then return pcall(mouse1click) end
+local mobile=mf:FindFirstChild("MobileButton")
+if mobile and mobile:IsA("GuiButton") and mobile.Active and visible(mobile) and type(firesignal)=="function" then
+return pcall(function() firesignal(mobile.MouseButton1Down) end)
+end
+return false
+end
+local function geometry(bar,line)
+local a,b=line.AbsolutePosition,bar.AbsolutePosition
+local az,bz=line.AbsoluteSize,bar.AbsoluteSize
+if az.X<=0 or az.Y<=0 or bz.X<=0 or bz.Y<=0 then return false,false end
+local overlap=a.X<b.X+bz.X and b.X<a.X+az.X and a.Y<b.Y+bz.Y and b.Y<a.Y+az.Y
+local centered=overlap and math.abs((b.Y+bz.Y/2)-(a.Y+az.Y/2))<=math.max(3,az.Y/2+bz.Y*.28)
+return overlap,centered
+end
+function A.step()
+if (env.SNStop or 0)~=stopAt or not S.lockpickEnabled then reset() A.status="Desativado" return end
+local ch=LocalPlayer.Character
+local hum=ch and ch:FindFirstChildOfClass("Humanoid")
+if not hum or hum.Health<=0 then reset() A.status="Aguardando personagem" return end
+local pg=LocalPlayer:FindFirstChild("PlayerGui")
+local gu=pg and pg:FindFirstChild("LockpickGUI")
+local mf=gu and gu:FindFirstChild("MF")
+local lp=mf and mf:FindFirstChild("LP_Frame")
+local frames=lp and lp:FindFirstChild("Frames")
+local line=lp and lp:FindFirstChild("Line")
+if not lp or not lp:IsA("GuiObject") or not visible(lp) or not frames or not line or not line:IsA("GuiObject") then
+reset() A.status="Inicie o minigame com sua Lockpick" return
+end
+if gu~=activeGui then reset() activeGui=gu A.confirmed=0 A.failures=0 end
+A.active=true
+if UIS:GetFocusedTextBox() then A.status="Pausado durante digitação" return end
+local now=os.clock()
+if now<nextClick then return end
+if pending then
+local bar=pending.bar
+if not bar.Parent or not bar:IsDescendantOf(frames) then pending=nil armed=true return end
+local color=bar.ImageColor3
+local y=bar.AbsolutePosition.Y
+if now-pending.time<.27 then return end
+if color.R>.85 and color.G<.45 then
+A.failures=A.failures+1 pending=nil armed=false nextClick=now+.25 A.status="Tentativa recusada; aguardando barra" return
+end
+if color.G>color.R+.1 and color.G>color.B+.05 then
+A.confirmed=A.confirmed+1 index=index+1 pending=nil armed=true nextClick=now+.12 return
+end
+if not pending.sample then pending.sample=y pending.sampleAt=now return end
+if now-pending.sampleAt<.1 then return end
+local stable=math.abs(y-pending.sample)<1.3 and math.abs(y-pending.y)<3
+local overlap=geometry(bar,line)
+if stable and overlap then
+A.confirmed=A.confirmed+1 index=index+1 pending=nil armed=true nextClick=now+.12 return
+end
+if now-pending.time<.7 then pending.sample=y pending.sampleAt=now return end
+pending=nil armed=false
+A.status="Aguardando confirmação da próxima passagem"
+end
+local f=frames:FindFirstChild("B"..index)
+local bar=f and f:FindFirstChild("Bar")
+if not bar or not bar:IsA("ImageLabel") or not visible(bar) then A.status="Aguardando barras do minigame" return end
+local overlap,centered=geometry(bar,line)
+if not overlap then armed=true end
+A.status="Barra "..index.." · "..A.confirmed.." confirmadas"
+if centered and armed then
+armed=false
+local y=bar.AbsolutePosition.Y
+if click(mf) then pending={bar=bar,y=y,time=now} nextClick=now+.28 A.inputs=A.inputs+1
+else A.status="Entrada de clique indisponível" nextClick=now+.5 end
+end
+end
+function A.cleanup() reset() end
+return A
+end)()
+env.CriminalityHubV67Lockpick=lockpickAuto
+local Cross=Window:AddTab("Crosshair")
+local cr=Cross:AddLeftGroupbox("Modelos de mira")
+toggle(cr,"crossOn","Ativar Crosshair",true)
+drop(cr,"crossStyle","Estilo",{"Ponto","Quadrado","Círculo","Cruz","Cruz com ponto","Cruz aberta","T","T invertido","X","Diamante","Diamante com ponto","Chevron","V","Triângulo","Triângulo invertido","Hexágono","Octógono","Anel duplo","Círculo com ponto","Quadrado com ponto","Cantos 4","Cantos internos","Mira tática","Mira sniper","Cruz diagonal aberta","Linha horizontal","Linha vertical","Retículo grade","Flecha dupla","Estrela 8"},5)
+drop(cr,"crossCenter","Posição",{"Centro da tela","Cursor"},1)
+toggle(cr,"crossArmed","Somente com ferramenta equipada",false)
+toggle(cr,"crossDot","Ponto central adicional",false)
+slider(cr,"crossSize","Raio / tamanho",13,2,100)
+slider(cr,"crossLength","Comprimento das linhas",8,1,70)
+slider(cr,"crossGap","Espaçamento central",4,0,60)
+slider(cr,"crossThickness","Espessura",2,1,12)
+slider(cr,"crossDotSize","Tamanho do ponto",2,1,20)
+slider(cr,"crossRotation","Rotação",0,0,360)
+slider(cr,"crossSides","Lados dos círculos",32,8,96)
+local cv=Cross:AddRightGroupbox("Personalização")
+color(cv,"crossColor","Cor da mira",Color3.fromRGB(90,255,175))
+toggle(cv,"crossOutline","Contorno",true)
+color(cv,"crossOutlineColor","Cor do contorno",Color3.fromRGB(0,0,0))
+slider(cv,"crossOutlineThickness","Espessura contorno",1,1,6)
+toggle(cv,"crossGlow","Glow",false)
+slider(cv,"crossGlowSize","Tamanho Glow",3,1,15)
+slider(cv,"crossAlpha","Transparência (%)",0,0,100)
+toggle(cv,"crossRainbow","RGB / Rainbow",false)
+slider(cv,"crossRainbowSpeed","Velocidade RGB",20,1,100)
+toggle(cv,"crossDynamic","Espaçamento dinâmico pelo movimento",false)
+slider(cv,"crossSpread","Intensidade dinâmica",5,0,35)
+slider(cv,"crossOffsetX","Offset X",0,-250,250)
+slider(cv,"crossOffsetY","Offset Y",0,-250,250)
+cv:AddLabel("30 modelos, com milhares de combinações de tamanho, cor, espessura e estilo.",true)
+local Admin=Window:AddTab("Admin")
+local ad=Admin:AddLeftGroupbox("Monitor de cargos públicos")
+toggle(ad,"adminMonitor","Monitorar cargos do grupo",true)
+toggle(ad,"adminAlerts","Alertar ao detectar cargo alto",true)
+toggle(ad,"adminBoard","Mostrar placar de cargos",true)
+slider(ad,"adminMinRank","Rank público mínimo",120,1,255)
+toggle(ad,"adminAutoExit","Sair da sessão ao detectar cargo alto",false,"Desconecta somente o seu cliente; não impede banimentos.")
+ad:AddLabel("Monitor usa o grupo criador público. Cargo em grupo não comprova permissão de moderação. Não detecta administradores ocultos e não evita punições.",true)
+local adR=Admin:AddRightGroupbox("Placar e teste")
+local adminTest
+adR:AddButton({Text="Testar alerta (sem sair)",Func=function() if adminTest then adminTest() end end})
+adR:AddLabel("Auto-saída começa desativada. O teste apenas simula uma notificação.",true)
+color(adR,"adminAlertColor","Cor de alerta",Color3.fromRGB(255,90,90))
+slider(adR,"adminBoardOpacity","Opacidade do placar (%)",90,10,100)
+local C=Window:AddTab("Colors")
+local cl=C:AddLeftGroupbox("Cores")
+color(cl,"globalColor","Global / sem equipe",Color3.fromRGB(255,120,90))
+color(cl,"enemyColor","Enemy Color",Color3.fromRGB(255,78,92))
+color(cl,"teamColor","Teammate Color",Color3.fromRGB(90,210,125))
+color(cl,"visibleColor","Visible Color",Color3.fromRGB(120,255,150))
+color(cl,"invisibleColor","Invisible Color",Color3.fromRGB(255,105,75))
+drop(cl,"colorMode","Modo de cor",{"Equipe","Global","Visibilidade","RGB","Rainbow"},1)
+slider(cl,"globalAlpha","Transparência global (%)",0,0,100)
+local ct=C:AddRightGroupbox("Texto")
+drop(ct,"font","Font",{"SourceSansBold","GothamBold","Code","Arial","SourceSans"},1)
+slider(ct,"fontSize","Text Size",13,9,24)
+toggle(ct,"textOutline","Text Outline",true)
+toggle(ct,"textBackground","Text Background",false)
+local Settings=Window:AddTab("Config")
+local sg=Settings:AddLeftGroupbox("Criminality Hub V6.7")
+sg:AddLabel("V6.7: Menu principal.",true)
+local cleanup
+sg:AddButton({Text="Desativar e limpar overlays",Func=function() if cleanup then cleanup() end end,DoubleClick=true})
+local ts=Settings:AddRightGroupbox("Configurações")
+ts:AddLabel("Use o gerenciador de configurações abaixo para salvar e carregar presets.",true)
+local ok,err=pcall(function()
+local repo="https://raw.githubusercontent.com/mstudio45/LinoriaLib/main/"
+local ThemeManager=loadstring(game:HttpGet(repo.."addons/ThemeManager.lua"))()
+local SaveManager=loadstring(game:HttpGet(repo.."addons/SaveManager.lua"))()
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+SaveManager:IgnoreThemeSettings()
+ThemeManager:SetFolder("CriminalityHubV55")
+SaveManager:SetFolder("CriminalityHubV55/configs")
+SaveManager:BuildConfigSection(Settings)
+ThemeManager:ApplyToTab(Settings)
+end)
+if not ok then ts:AddLabel("Gerenciador de configurações indisponível.",true) warn("[SN] Config: "..tostring(err)) end
+
+local gui=Instance.new("ScreenGui")
+gui.Name="CriminalityHubV67Overlay"
+gui.IgnoreGuiInset=true
+gui.ResetOnSpawn=false
+gui.DisplayOrder=50
+gui.Parent=LocalPlayer:WaitForChild("PlayerGui")
+local folder=Instance.new("Folder")
+folder.Name="CriminalityHubV67Highlights"
+folder.Parent=Workspace
+local alive=true
+local stats={errors=0,playerHighlights=0,safeActiveLabels=0,safeActiveHighlights=0,safeOpen=0,safeClosed=0}
+env.CriminalityHubV67Stats=stats
+local connections={}
+local function connect(signal,fn)
+local c=signal:Connect(fn)
+table.insert(connections,c)
+return c
+end
+local function frame(parent)
+local f=Instance.new("Frame")
+f.BorderSizePixel=0
+f.BackgroundTransparency=1
+f.Parent=parent
+return f
+end
+local function layer(parent)
+local f=frame(parent)
+f.Size=UDim2.fromScale(1,1)
+return f
+end
+local function newPool(parent)
+return {parent=parent,lines={},labels={},rects={},dots={},lc=0,tc=0,rc=0,dc=0}
+end
+local function begin(p) p.lc=0 p.tc=0 p.rc=0 p.dc=0 end
+local function finish(p)
+for j=p.lc+1,#p.lines do p.lines[j].Visible=false end
+for j=p.tc+1,#p.labels do p.labels[j].Visible=false end
+for j=p.rc+1,#p.rects do p.rects[j].Visible=false end
+for j=p.dc+1,#p.dots do p.dots[j].Visible=false end
+end
+local function line(p,a,b,col,width,alpha)
+local delta=b-a
+if delta.Magnitude<0.1 then return end
+p.lc=p.lc+1
+local f=p.lines[p.lc]
+if not f then f=frame(p.parent) f.AnchorPoint=Vector2.new(.5,.5) p.lines[p.lc]=f end
+f.Position=UDim2.fromOffset((a.X+b.X)/2,(a.Y+b.Y)/2)
+f.Size=UDim2.fromOffset(delta.Magnitude,width)
+f.Rotation=math.deg(math.atan2(delta.Y,delta.X))
+f.BackgroundColor3=col f.BackgroundTransparency=math.clamp(alpha or 0,0,1) f.Visible=true
+end
+local function rect(p,x,y,w,h,col,alpha)
+if w<0 or h<0 then return end
+p.rc=p.rc+1
+local f=p.rects[p.rc]
+if not f then f=frame(p.parent) p.rects[p.rc]=f end
+f.Position=UDim2.fromOffset(x,y) f.Size=UDim2.fromOffset(w,h)
+f.BackgroundColor3=col f.BackgroundTransparency=math.clamp(alpha or 0,0,1) f.Visible=true
+return f
+end
+local function dot(p,at,radius,col,alpha)
+p.dc=p.dc+1
+local f=p.dots[p.dc]
+if not f then
+f=frame(p.parent)
+f.AnchorPoint=Vector2.new(.5,.5)
+local corner=Instance.new("UICorner")
+corner.CornerRadius=UDim.new(1,0)
+corner.Parent=f
+p.dots[p.dc]=f
+end
+f.Position=UDim2.fromOffset(at.X,at.Y)
+f.Size=UDim2.fromOffset(radius*2,radius*2)
+f.BackgroundColor3=col
+f.BackgroundTransparency=math.clamp(alpha or 0,0,1)
+f.Visible=true
+end
+local function label(p,at,str,col,alpha,size)
+if not str or str=="" then return end
+p.tc=p.tc+1
+local l=p.labels[p.tc]
+if not l then
+l=Instance.new("TextLabel") l.BorderSizePixel=0 l.AnchorPoint=Vector2.new(.5,.5) l.Parent=p.parent
+p.labels[p.tc]=l
+end
+local fs=size or S.fontSize
+l.Text=str l.TextColor3=col l.TextSize=fs
+l.Font=Enum.Font[S.font] or Enum.Font.SourceSansBold
+l.TextTransparency=math.clamp(alpha or 0,0,1)
+l.TextStrokeTransparency=S.textOutline and math.clamp((alpha or 0)+.2,0,1) or 1
+l.BackgroundColor3=Color3.fromRGB(8,10,15)
+l.BackgroundTransparency=S.textBackground and math.clamp(.4+(alpha or 0),0,1) or 1
+l.Size=UDim2.fromOffset(math.clamp(#str*fs*.55+14,50,350),fs+6)
+l.Position=UDim2.fromOffset(at.X,at.Y) l.Visible=true
+end
+local function circle(p,center,radius,sides,c,width,a)
+local last=center+Vector2.new(radius,0)
+for j=1,sides do
+local ang=j*math.pi*2/sides
+local pt=center+Vector2.new(math.cos(ang)*radius, math.sin(ang)*radius)
+line(p,last,pt,c,width,a) last=pt
+end
+end
+local white=Color3.new(1,1,1)
+local black=Color3.new(0,0,0)
+local fovPool=newPool(layer(gui))
+local worldPool=newPool(layer(gui))
+local records={}
+local friends={}
+local function addPlayer(plr)
+if plr==LocalPlayer or records[plr] then return end
+local holder=layer(gui)
+records[plr]={holder=holder,pool=newPool(holder),hl=nil,marker=nil}
+task.spawn(function()
+local ok,result=pcall(function() return LocalPlayer:IsFriendsWith(plr.UserId) end)
+if alive and ok then friends[plr]=result end
+end)
+end
+local function removePlayer(plr)
+local r=records[plr]
+if r then r.holder:Destroy() if r.hl then r.hl:Destroy() end if r.marker then r.marker:Destroy() end records[plr]=nil end
+friends[plr]=nil
+end
+for _,p in ipairs(Players:GetPlayers()) do addPlayer(p) end
+connect(Players.PlayerAdded,addPlayer)
+connect(Players.PlayerRemoving,removePlayer)
+local function info(p)
+local ch=p.Character
+if not ch or not ch.Parent then return end
+local hum=ch:FindFirstChildOfClass("Humanoid")
+local root=ch:FindFirstChild("HumanoidRootPart")
+if not hum or not root then return end
+return ch,hum,root
+end
+local function isTeam(p)
+return LocalPlayer.Team~=nil and p.Team~=nil and LocalPlayer.Team==p.Team
+end
+local function screen(cam,pos)
+local v,on=cam:WorldToViewportPoint(pos)
+return Vector2.new(v.X,v.Y),v.Z>0,on
+end
+local ray=RaycastParams.new()
+ray.FilterType=Enum.RaycastFilterType.Exclude
+ray.IgnoreWater=true
+local function visible(cam,ch,pos)
+local ignore={cam}
+if LocalPlayer.Character then table.insert(ignore,LocalPlayer.Character) end
+ray.FilterDescendantsInstances=ignore
+local result=Workspace:Raycast(cam.CFrame.Position,pos-cam.CFrame.Position,ray)
+return result==nil or result.Instance:IsDescendantOf(ch)
+end
+local bodyNames={"Head","Torso","Left Arm","Right Arm","Left Leg","Right Leg","UpperTorso","LowerTorso","HumanoidRootPart","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm","LeftHand","RightHand","LeftUpperLeg","RightUpperLeg","LeftLowerLeg","RightLowerLeg","LeftFoot","RightFoot"}
+local bones={{"Head","UpperTorso"},{"UpperTorso","LowerTorso"},{"UpperTorso","LeftUpperArm"},{"LeftUpperArm","LeftLowerArm"},{"LeftLowerArm","LeftHand"},{"UpperTorso","RightUpperArm"},{"RightUpperArm","RightLowerArm"},{"RightLowerArm","RightHand"},{"LowerTorso","LeftUpperLeg"},{"LeftUpperLeg","LeftLowerLeg"},{"LeftLowerLeg","LeftFoot"},{"LowerTorso","RightUpperLeg"},{"RightUpperLeg","RightLowerLeg"},{"RightLowerLeg","RightFoot"}}
+local r6Bones={{"Head","Torso"},{"Torso","Left Arm"},{"Torso","Right Arm"},{"Torso","Left Leg"},{"Torso","Right Leg"}}
+local edges={{1,2},{2,4},{4,3},{3,1},{5,6},{6,8},{8,7},{7,5},{1,5},{2,6},{3,7},{4,8}}
+local function projectedBox(cam,cf,size)
+local points={}
+local minx,miny,maxx,maxy=math.huge,math.huge,-math.huge,-math.huge
+for _,z in ipairs({-1,1}) do for _,y in ipairs({-1,1}) do for _,x in ipairs({-1,1}) do
+local pt,front=screen(cam,cf:PointToWorldSpace(Vector3.new(x*size.X/2,y*size.Y/2,z*size.Z/2)))
+if not front then return end
+table.insert(points,pt)
+minx=math.min(minx,pt.X) miny=math.min(miny,pt.Y) maxx=math.max(maxx,pt.X) maxy=math.max(maxy,pt.Y)
+end end end
+return minx,miny,maxx,maxy,points
+end
+local function boxBounds(cam,ch,root)
+if S.boxStyle=="Dynamic Box" then
+local minx,miny,maxx,maxy=math.huge,math.huge,-math.huge,-math.huge
+local count=0
+for _,n in ipairs(bodyNames) do
+local part=ch:FindFirstChild(n)
+if part and part:IsA("BasePart") then
+local x,y,X,Y=projectedBox(cam,part.CFrame,part.Size)
+if x then minx=math.min(minx,x) miny=math.min(miny,y) maxx=math.max(maxx,X) maxy=math.max(maxy,Y) count=count+1 end
+end
+end
+if count>0 then return minx,miny,maxx,maxy end
+end
+return projectedBox(cam,root.CFrame,Vector3.new(3.1,5.8,2.3))
+end
+local function colorFor(p,vis)
+if S.colorMode=="Global" then return S.globalColor
+elseif S.colorMode=="Visibilidade" then return vis and S.visibleColor or S.invisibleColor
+elseif S.colorMode=="RGB" then return Color3.fromHSV((os.clock()*.2)%1,1,1)
+elseif S.colorMode=="Rainbow" then return Color3.fromHSV((os.clock()*.15+(p.UserId%30)/30)%1,.85,1)
+end
+if not p.Team or not LocalPlayer.Team then return S.globalColor end
+return isTeam(p) and S.teamColor or S.enemyColor
+end
+local function clearPlayerHighlight(r)
+if r.hl then r.hl:Destroy() r.hl=nil end
+if r.marker then r.marker:Destroy() r.marker=nil end
+end
+local function highlightColor(p,cam,ch,root)
+local mode=S.hlMode
+if mode=="Equipe" then
+if p.Team and LocalPlayer.Team then return isTeam(p) and S.hlTeam or S.hlEnemy end
+return S.hlColor
+elseif mode=="Visibilidade" then
+local head=ch:FindFirstChild("Head")
+return visible(cam,ch,head and head.Position or root.Position) and S.hlVisible or S.hlOccluded
+elseif mode=="RGB" or mode=="Rainbow" then
+local speed=S.hlRainbowSpeed/100
+local phase=mode=="Rainbow" and (p.UserId%30)/30 or 0
+return Color3.fromHSV((os.clock()*speed+phase)%1,.85,1)
+end
+return S.hlColor
+end
+local function drawHighlight(p,r,cam)
+local ch,hum,root=info(p)
+local dist=root and (root.Position-cam.CFrame.Position).Magnitude or math.huge
+local allowed=S.highlight and ch and (not S.hlHideTeam or not isTeam(p)) and (not S.hlHideFriends or not friends[p]) and (not S.hlHideDead or hum.Health>0) and dist<=S.hlRange
+if not allowed then clearPlayerHighlight(r) return false end
+local col=highlightColor(p,cam,ch,root)
+local fade=0
+if S.hlFade and S.hlRange>S.hlFadeStart and dist>S.hlFadeStart then fade=math.clamp((dist-S.hlFadeStart)/(S.hlRange-S.hlFadeStart),0,1) end
+if S.hlFill or S.hlOutline then
+if not r.hl or r.hl.Parent~=ch then
+if r.hl then r.hl:Destroy() end
+local h=Instance.new("Highlight")
+h.Name="CriminalityHubV67_PlayerHighlight"
+h.Adornee=ch
+h.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
+h.Parent=ch
+r.hl=h
+end
+local h=r.hl
+h.Adornee=ch
+h.DepthMode=S.through and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded
+h.FillColor=col h.OutlineColor=S.hlSameOutline and col or S.hlOutlineColor
+local fillAlpha=S.hlFillAlpha/100
+if S.hlPulse then fillAlpha=math.clamp(fillAlpha+(math.sin(os.clock()*S.hlPulseSpeed)*.5+.5)*.3,0,1) end
+h.FillTransparency=S.hlFill and math.clamp(fillAlpha+fade*(1-fillAlpha),0,1) or 1
+h.OutlineTransparency=S.hlOutline and math.clamp(S.hlOutlineAlpha/100+fade*(1-S.hlOutlineAlpha/100),0,1) or 1
+h.Enabled=true
+else
+if r.hl then r.hl:Destroy() r.hl=nil end
+end
+if S.hlMarker then
+local part=ch:FindFirstChild("Head") or root
+if not r.marker or not r.marker.Parent then
+local bb=Instance.new("BillboardGui")
+bb.Name="CriminalityHubV67_PlayerMarker"
+bb.Size=UDim2.fromOffset(120,23) bb.StudsOffsetWorldSpace=Vector3.new(0,2.2,0)
+bb.AlwaysOnTop=true
+local t=Instance.new("TextLabel")
+t.Name="Text" t.Size=UDim2.fromScale(1,1) t.BackgroundTransparency=1
+t.Font=Enum.Font.GothamBold t.TextSize=13 t.TextStrokeTransparency=.15 t.Parent=bb
+bb.Parent=LocalPlayer.PlayerGui
+r.marker=bb
+end
+r.marker.Adornee=part r.marker.MaxDistance=S.hlRange r.marker.AlwaysOnTop=S.through
+r.marker.Text.Text=p.DisplayName.." ["..math.floor(dist).."]"
+r.marker.Text.TextColor3=col
+r.marker.Enabled=true
+elseif r.marker then r.marker:Destroy() r.marker=nil end
+return r.hl~=nil and r.hl.Enabled
+end
+local function alphaFor(dist)
+local fade=0
+if S.fadeDist<S.maxDist and dist>S.fadeDist then
+fade=math.clamp((dist-S.fadeDist)/(S.maxDist-S.fadeDist),0,1)
+end
+return math.clamp(S.globalAlpha/100+fade*(1-S.globalAlpha/100),0,1)
+end
+local function boxLine(pool,a,b,col,alpha)
+if S.glow and not S.performance then line(pool,a,b,col,S.thickness+6,math.max(alpha,.72)) end
+if S.outline then line(pool,a,b,black,S.thickness+2,alpha) end
+line(pool,a,b,col,S.thickness,alpha)
+end
+local function shapeBox(pool,x,y,X,Y,pts,col,alpha)
+if S.fill then rect(pool,x,y,X-x,Y-y,col,math.max(alpha,S.fillAlpha/100)) end
+if S.boxStyle=="3D Box" and pts then
+for _,edge in ipairs(edges) do boxLine(pool,pts[edge[1]],pts[edge[2]],col,alpha) end
+elseif S.boxStyle=="Corner Box" then
+local dx,dy=(X-x)*.28,(Y-y)*.22
+for _,a in ipairs({{x,y,1,1},{X,y,-1,1},{x,Y,1,-1},{X,Y,-1,-1}}) do
+local start=Vector2.new(a[1],a[2])
+boxLine(pool,start,start+Vector2.new(dx*a[3],0),col,alpha)
+boxLine(pool,start,start+Vector2.new(0,dy*a[4]),col,alpha)
+end
+else
+local A,B,C,D=Vector2.new(x,y),Vector2.new(X,y),Vector2.new(X,Y),Vector2.new(x,Y)
+boxLine(pool,A,B,col,alpha) boxLine(pool,B,C,col,alpha) boxLine(pool,C,D,col,alpha) boxLine(pool,D,A,col,alpha)
+end
+end
+local function drawPlayer(p,r,cam)
+local pool=r.pool
+begin(pool)
+local ch,hum,root=info(p)
+local dist=root and (root.Position-cam.CFrame.Position).Magnitude or math.huge
+local allowed=S.esp and ch and (not S.hideTeam or not isTeam(p)) and (not S.hideFriends or not friends[p]) and (not S.hideDead or S.dead or hum.Health>0) and dist>=S.minDist and dist<=S.maxDist
+if not allowed then finish(pool) return end
+local head=ch:FindFirstChild("Head")
+local needVis=S.visibleOnly or S.colorMode=="Visibilidade"
+local vis=not needVis or visible(cam,ch,head and head.Position or root.Position)
+if S.visibleOnly and not vis then finish(pool) return end
+local col=colorFor(p,vis)
+local alpha=alphaFor(dist)
+if S.dead and hum.Health<=0 then col=Color3.fromRGB(170,170,180) end
+local rp,front,on=screen(cam,root.Position)
+local vp=cam.ViewportSize
+if not front or not on then
+if S.offscreen then
+local mid=vp/2
+local dir=rp-mid
+if not front then dir=-dir end
+if dir.Magnitude>.01 then
+dir=dir.Unit
+local radius=math.min(vp.X,vp.Y)*.43
+local point=mid+dir*radius
+local side=Vector2.new(-dir.Y,dir.X)
+line(pool,point-dir*15+side*7,point,col,S.thickness,alpha)
+line(pool,point-dir*15-side*7,point,col,S.thickness,alpha)
+line(pool,point-dir*15+side*7,point-dir*15-side*7,col,S.thickness,alpha)
+label(pool,point-dir*25,tostring(math.floor(dist)).." studs",col,alpha)
+end
+end
+finish(pool) return
+end
+local x,y,X,Y,pts=boxBounds(cam,ch,root)
+if not x or X-x>vp.X*2 or Y-y>vp.Y*2 then finish(pool) return end
+if S.box then shapeBox(pool,x,y,X,Y,pts,col,alpha) end
+if S.health then
+local fraction=math.clamp(hum.Health/math.max(hum.MaxHealth,1),0,1)
+rect(pool,x-9,y-1,6,Y-y+2,black,math.max(alpha,.25))
+rect(pool,x-8,Y-(Y-y)*fraction,4,(Y-y)*fraction,Color3.fromHSV(fraction/3,1,1),alpha)
+if S.healthPct then label(pool,Vector2.new(x-28,y),math.floor(fraction*100).."%",white,alpha) end
+end
+if S.skeleton then
+for _,bone in ipairs(ch:FindFirstChild("Torso") and r6Bones or bones) do
+local a,b=ch:FindFirstChild(bone[1]),ch:FindFirstChild(bone[2])
+if a and b then
+local pa,fa=screen(cam,a.Position) local pb,fb=screen(cam,b.Position)
+if fa and fb then line(pool,pa,pb,col,S.thickness,alpha) end
+end
+end
+end
+if head then
+local hp,hf=screen(cam,head.Position)
+if hf then
+if S.headGlow and not S.performance then circle(pool,hp,S.headSize+3,18,S.headColor,S.headThickness+5,math.max(alpha,.72)) end
+if S.headOutline then circle(pool,hp,S.headSize,20,black,S.headThickness+2,alpha) end
+if S.headCircle or S.headOutline or S.headGlow then circle(pool,hp,S.headSize,20,S.headColor,S.headThickness,alpha) end
+if S.headDot then dot(pool,hp,math.max(2,S.headThickness),S.headColor,alpha) end
+if S.direction then
+local look,lf=screen(cam,head.Position+root.CFrame.LookVector*5)
+if lf then line(pool,hp,look,col,S.thickness,alpha) end
+end
+end
+end
+if S.tracer then line(pool,Vector2.new(vp.X/2,vp.Y-4),Vector2.new((x+X)/2,Y),col,S.thickness,alpha) end
+local tags={}
+if S.distance then table.insert(tags,math.floor(dist).." studs") end
+if S.healthPct and not S.health then table.insert(tags,math.floor(hum.Health/math.max(hum.MaxHealth,1)*100).."% HP") end
+if S.team then table.insert(tags,p.Team and p.Team.Name or "Sem equipe Roblox") end
+if S.enemy then table.insert(tags,(not p.Team or not LocalPlayer.Team) and "Equipe indefinida" or (isTeam(p) and "ALIADO" or "INIMIGO")) end
+if S.friend and friends[p] then table.insert(tags,"AMIGO") end
+if S.pid then table.insert(tags,"ID "..p.UserId) end
+if S.alive then table.insert(tags,hum.Health>0 and "VIVO" or "MORTO") end
+if S.dead and hum.Health<=0 then table.insert(tags,"MORTO") end
+if S.movement then table.insert(tags,math.floor(root.AssemblyLinearVelocity.Magnitude).." st/s") end
+if S.status then table.insert(tags,hum:GetState().Name) end
+local item=ch:FindFirstChildOfClass("Tool")
+if S.tool and item then table.insert(tags,item.Name) end
+if S.weapon and item then table.insert(tags,"Equip: "..item.Name) end
+if S.armor then
+local armor=ch:FindFirstChild("Armor") or ch:FindFirstChild("Armour")
+if armor and (armor:IsA("NumberValue") or armor:IsA("IntValue")) then table.insert(tags,"Armor "..armor.Value) end
+end
+if S.name then label(pool,Vector2.new((x+X)/2,y-S.fontSize),p.DisplayName,col,alpha) end
+for start=1,#tags,3 do
+local row={}
+for j=start,math.min(start+2,#tags) do table.insert(row,tags[j]) end
+label(pool,Vector2.new((x+X)/2,Y+S.fontSize+(start-1)/3*(S.fontSize+5)),table.concat(row," | "),white,alpha)
+end
+finish(pool)
+end
+local worldDrawn={}
+local worldRecords={}
+local worldUpdated=-math.huge
+local worldSignature=""
+local worldColors={
+item=Color3.fromRGB(90,255,180),loot=Color3.fromRGB(255,215,100),
+money=Color3.fromRGB(95,255,125),door=Color3.fromRGB(110,180,255),
+container=Color3.fromRGB(255,170,90),objective=Color3.fromRGB(255,115,175),
+npc=Color3.fromRGB(190,145,255),vehicle=Color3.fromRGB(110,225,255),
+location=Color3.fromRGB(120,205,255),spawn=Color3.fromRGB(175,180,195)
+}
+local function clearWorld(obj)
+local d=worldDrawn[obj]
+if not d then return end
+if d.bb then d.bb:Destroy() end
+if d.hl then d.hl:Destroy() end
+worldDrawn[obj]=nil
+end
+local function clearAllWorld()
+for obj in pairs(worldDrawn) do clearWorld(obj) end
+worldRecords={}
+end
+local function worldAnchor(obj)
+if obj:IsA("BasePart") then return obj end
+if obj:IsA("Model") then
+return obj:FindFirstChild("MainPart") or obj.PrimaryPart or obj:FindFirstChild("Main") or obj:FindFirstChild("GateRoot") or obj:FindFirstChild("Handle") or obj:FindFirstChild("Handle1") or obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChild("Torso") or obj:FindFirstChildWhichIsA("BasePart",true)
+elseif obj:IsA("Tool") then return obj:FindFirstChild("Handle") or obj:FindFirstChildWhichIsA("BasePart",true) end
+end
+local function updateWorld(cam)
+local found={}
+local seen={}
+local function add(obj,title,kind)
+if seen[obj] then return end
+local part=worldAnchor(obj)
+if part and part:IsA("BasePart") then
+local dist=(part.Position-cam.CFrame.Position).Magnitude
+if dist<=S.worldRange then
+seen[obj]=true
+table.insert(found,{obj=obj,part=part,title=title,kind=kind,dist=dist})
+end
+end
+end
+local function group(parent,name,title,kind)
+local f=parent and parent:FindFirstChild(name)
+if not f then return end
+for _,obj in ipairs(f:GetChildren()) do
+if obj:IsA("Model") or obj:IsA("Tool") or obj:IsA("BasePart") then
+add(obj,type(title)=="function" and title(obj) or title,kind)
+end
+end
+end
+local map=Workspace:FindFirstChild("Map")
+local filter=Workspace:FindFirstChild("Filter")
+if S.worldItems or S.worldDrop then
+group(filter,"SpawnedTools",function(o) return o.Name=="Model" and "ITEM COLETÁVEL" or "ITEM: "..o.Name end,"item")
+end
+if S.worldLoot then
+group(filter,"SpawnedPiles","PILHA COLETÁVEL","loot")
+group(map,"MysteryBoxes","MYSTERY BOX","loot")
+end
+if S.worldMoney or S.worldDrop then
+group(filter,"SpawnedBread","DINHEIRO / COLETA","money")
+end
+if S.worldMoney then group(map,"ATMz","ATM","money") end
+if S.worldDoor then
+group(map,"Doors","PORTA","door") group(map,"Gates","PORTÃO","door")
+end
+if S.worldContainer then
+if not S.safeMaster or not S.safeLabel then
+group(map,"BredMakurz",function(o) return string.find(string.lower(o.Name),"register",1,true) and "CAIXA REGISTRADORA" or "COFRE: "..o.Name end,"container")
+end
+group(map,"MysteryBoxes","MYSTERY BOX","container")
+end
+if S.worldObjective then
+group(map,"RingAltar","ALTAR","objective") group(map,"SlayerStones","PEDRA ESPECIAL","objective")
+group(map,"SpawnedSupplyPlanes","SUPRIMENTOS","objective")
+end
+if S.worldVehicle then
+group(Workspace,"Vehicles",function(o) return "VEÍCULO: "..o.Name end,"vehicle")
+group(map,"Vehicles",function(o) return "VEÍCULO: "..o.Name end,"vehicle")
+end
+if S.worldLocation then
+group(map,"Shopz",function(o) return "LOJA: "..o.Name end,"location")
+group(map,"ProximityShops",function(o) return "LOJA: "..o.Name end,"location")
+group(map,"VendingMachines","MÁQUINA DE VENDAS","location")
+group(map,"MysteryBoxSpawns","LOCAL MYSTERY BOX","location")
+group(map,"IndependenceDealers","VENDEDOR","location")
+group(map,"SquidDealers","VENDEDOR","location")
+end
+if S.worldSpawns then group(filter,"Spawns","SPAWN","spawn") end
+if S.worldNPC then
+for _,name in ipairs({"Shopz","ProximityShops","IndependenceDealers","SquidDealers"}) do
+local f=map and map:FindFirstChild(name)
+if f then for _,shop in ipairs(f:GetChildren()) do
+for _,npc in ipairs(shop:GetChildren()) do
+if npc:IsA("Model") and (npc:FindFirstChildOfClass("Humanoid") or string.find(string.lower(npc.Name),"man",1,true)) then add(npc,"NPC: "..npc.Name,"npc") end
+end
+end end
+end
+local chars=Workspace:FindFirstChild("Characters")
+if chars then for _,o in ipairs(chars:GetChildren()) do
+if o:IsA("Model") and o:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(o) then add(o,"NPC: "..o.Name,"npc") end
+end end
+end
+stats.worldFound=#found
+local by={}
+for _,d in ipairs(found) do by[d.kind]=(by[d.kind] or 0)+1 end
+stats.worldByCategory=by
+table.sort(found,function(a,b) return a.dist<b.dist end)
+while #found>S.worldLimit do table.remove(found) end
+worldRecords=found
+end
+local function makeWorldBillboard()
+local bb=Instance.new("BillboardGui")
+bb.Name="CriminalityHubV67_WorldLabel"
+bb.Size=UDim2.fromOffset(170,40)
+bb.StudsOffsetWorldSpace=Vector3.new(0,2.75,0)
+bb.AlwaysOnTop=true
+local t=Instance.new("TextLabel")
+t.Name="WorldText" t.Size=UDim2.fromScale(1,1)
+t.Font=Enum.Font.GothamBold t.TextWrapped=true
+t.BorderSizePixel=0 t.TextStrokeColor3=Color3.new(0,0,0)
+t.Parent=bb
+bb.Parent=LocalPlayer.PlayerGui
+return bb
+end
+local function drawWorld(cam,playerCount,safeCount)
+begin(worldPool)
+if not S.worldMaster then
+clearAllWorld()
+stats.worldFound=0 stats.worldLabels=0 stats.worldHighlights=0
+else
+local signature=tostring(S.worldRange)..":"..tostring(S.worldLimit)
+for _,k in ipairs({"worldItems","worldLoot","worldVehicle","worldDoor","worldContainer","worldObjective","worldNPC","worldMoney","worldDrop","worldLocation","worldSpawns","safeMaster","safeLabel"}) do signature=signature..":"..tostring(S[k]) end
+if signature~=worldSignature or os.clock()-worldUpdated>=1/math.max(1,S.worldRefresh) then
+worldSignature=signature worldUpdated=os.clock() updateWorld(cam)
+end
+local wanted={}
+local labels,highlights=0,0
+local limit=math.min(S.worldHighlightLimit,math.max(0,25-playerCount-safeCount))
+for _,d in ipairs(worldRecords) do
+if d.obj.Parent and d.part.Parent and d.part:IsDescendantOf(Workspace) then
+local dist=(d.part.Position-cam.CFrame.Position).Magnitude
+if dist<=S.worldRange then
+wanted[d.obj]=true
+local o=worldDrawn[d.obj]
+if not o then o={} worldDrawn[d.obj]=o end
+local col=S.worldColors=="Por categoria" and (worldColors[d.kind] or S.worldColor) or S.worldColor
+if S.worldLabel then
+if not o.bb or not o.bb.Parent then o.bb=makeWorldBillboard() end
+local bb=o.bb local t=bb.WorldText
+bb.Adornee=d.part bb.AlwaysOnTop=S.worldThrough bb.MaxDistance=S.worldRange bb.Enabled=true
+t.Text=d.title..(S.worldDistance and ("\n"..math.floor(dist).." studs") or "")
+t.TextSize=S.worldTextSize t.TextColor3=col
+t.TextTransparency=S.worldAlpha/100
+t.TextStrokeTransparency=math.clamp(S.worldAlpha/100+.15,0,1)
+t.BackgroundColor3=Color3.fromRGB(12,15,20)
+t.BackgroundTransparency=S.worldBackground and math.clamp(.4+S.worldAlpha/100,0,1) or 1
+labels=labels+1
+elseif o.bb then o.bb:Destroy() o.bb=nil end
+if S.worldHighlight and highlights<limit then
+local adornee=d.obj:IsA("Model") and d.obj or d.part
+if not o.hl or o.hl.Parent~=adornee then
+if o.hl then o.hl:Destroy() end
+local h=Instance.new("Highlight")
+h.Name="CriminalityHubV67_WorldHighlight" h.Adornee=adornee h.Parent=adornee
+o.hl=h
+end
+local h=o.hl
+h.DepthMode=S.worldThrough and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded
+h.FillColor=col h.OutlineColor=col h.FillTransparency=.82 h.OutlineTransparency=.05 h.Enabled=true
+highlights=highlights+1
+elseif o.hl then o.hl:Destroy() o.hl=nil end
+end
+end
+end
+for obj in pairs(worldDrawn) do if not wanted[obj] then clearWorld(obj) end end
+stats.worldLabels=labels stats.worldHighlights=highlights
+if S.worldStatus then label(worldPool,Vector2.new(cam.ViewportSize.X/2,95),"WORLD ESP: "..labels.." marcadores · "..tostring(stats.worldFound or 0).." no alcance",S.worldColor,0,12) end
+end
+if S.spectator then
+local spectators={}
+for p in pairs(records) do
+if p.Team and string.find(string.lower(p.Team.Name),"spect",1,true) then table.insert(spectators,p.DisplayName)
+elseif not p.Character then table.insert(spectators,p.DisplayName.." (sem personagem)") end
+end
+label(worldPool,Vector2.new(cam.ViewportSize.X/2,46),#spectators>0 and ("Espectadores/sem personagem: "..table.concat(spectators,", ")) or "Nenhum espectador identificado",S.worldColor,0,12)
+end
+finish(worldPool)
+end
+local safeRecords={}
+local lastSafeUpdate=0
+local function clearSafe(obj)
+local r=safeRecords[obj]
+if not r then return end
+if r.billboard then r.billboard:Destroy() end
+if r.hl then r.hl:Destroy() end
+safeRecords[obj]=nil
+end
+local function clearAllSafes()
+for obj in pairs(safeRecords) do clearSafe(obj) end
+end
+local function safeType(obj)
+local n=string.lower(obj.Name)
+if string.find(n,"register",1,true) then return "CAIXA REGISTRADORA",S.safeRegister end
+if string.find(n,"smallsafe",1,true) then return "COFRE PEQUENO",S.safeSmall end
+if string.find(n,"mediumsafe",1,true) or string.find(n,"largesafe",1,true) or string.find(n,"bigsafe",1,true) then return "COFRE GRANDE",S.safeLarge end
+return nil,false
+end
+local function safeStatus(obj)
+local f=obj:FindFirstChild("Values")
+local b=f and f:FindFirstChild("Broken")
+if b and b:IsA("BoolValue") then
+if b.Value then return "ABERTO",S.safeOpenColor,S.safeOpen end
+return "FECHADO",S.safeClosedColor,S.safeClosed
+end
+return "DESCONHECIDO",S.safeUnknownColor,S.safeUnknown
+end
+local function makeSafeBillboard(obj)
+local bb=Instance.new("BillboardGui")
+bb.Name="CriminalityHubV67_SafeLabel"
+bb.Size=UDim2.fromOffset(190,46)
+bb.StudsOffsetWorldSpace=Vector3.new(0,2.25,0)
+bb.AlwaysOnTop=true
+bb.Enabled=false
+local t=Instance.new("TextLabel")
+t.Name="SafeText"
+t.BackgroundTransparency=1 t.Size=UDim2.fromScale(1,1)
+t.Font=Enum.Font.GothamBold t.TextStrokeTransparency=.12
+t.TextWrapped=true
+t.Parent=bb
+bb.Parent=LocalPlayer.PlayerGui
+return bb
+end
+local function drawSafes(cam,playerCount)
+if os.clock()-lastSafeUpdate<.1 then return end
+lastSafeUpdate=os.clock()
+stats.safeActiveLabels=0 stats.safeActiveHighlights=0 stats.safeOpen=0 stats.safeClosed=0 stats.safeUnknown=0
+if not S.safeMaster then clearAllSafes() return end
+local map=Workspace:FindFirstChild("Map")
+local container=map and map:FindFirstChild("BredMakurz")
+if not container then clearAllSafes() return end
+local entries={}
+for _,obj in ipairs(container:GetChildren()) do
+if obj:IsA("Model") then
+local title,typeEnabled=safeType(obj)
+local status,col,statusEnabled=safeStatus(obj)
+if title then
+if status=="ABERTO" then stats.safeOpen=stats.safeOpen+1
+elseif status=="FECHADO" then stats.safeClosed=stats.safeClosed+1
+else stats.safeUnknown=stats.safeUnknown+1 end
+end
+if title and typeEnabled and statusEnabled then
+local part=obj:FindFirstChild("MainPart") or obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart",true)
+if part and part:IsA("BasePart") then
+local dist=(part.Position-cam.CFrame.Position).Magnitude
+if dist<=S.safeRange then table.insert(entries,{obj=obj,part=part,title=title,status=status,col=col,dist=dist}) end
+end
+end
+end
+end
+table.sort(entries,function(a,b) return a.dist<b.dist end)
+local limit=math.min(S.safeLimit,math.max(0,25-playerCount))
+local wanted={}
+for n,d in ipairs(entries) do
+local obj=d.obj
+wanted[obj]=true
+local r=safeRecords[obj]
+if not r then r={} safeRecords[obj]=r end
+if S.safeLabel then
+if not r.billboard or not r.billboard.Parent then r.billboard=makeSafeBillboard(obj) end
+local bb=r.billboard
+bb.Adornee=d.part bb.MaxDistance=S.safeRange bb.AlwaysOnTop=S.safeThrough bb.Enabled=true
+local t=bb.SafeText
+local subtitle=S.safeShowStatus and d.status or ""
+if S.safeDistance then subtitle=subtitle..(subtitle~="" and " · " or "")..math.floor(d.dist).." studs" end
+t.Text=d.title..(subtitle~="" and "\n"..subtitle or "")
+t.TextSize=S.safeTextSize t.TextColor3=d.col
+stats.safeActiveLabels=stats.safeActiveLabels+1
+elseif r.billboard then r.billboard:Destroy() r.billboard=nil end
+if S.safeHighlight and n<=limit then
+if not r.hl or r.hl.Parent~=obj then
+if r.hl then r.hl:Destroy() end
+local h=Instance.new("Highlight")
+h.Name="CriminalityHubV67_SafeHighlight" h.Adornee=obj h.Parent=obj
+r.hl=h
+end
+local h=r.hl
+h.DepthMode=S.safeThrough and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded
+h.FillColor=d.col h.OutlineColor=d.col
+h.FillTransparency=S.safeFillAlpha/100 h.OutlineTransparency=S.safeOutlineAlpha/100
+h.Enabled=true
+stats.safeActiveHighlights=stats.safeActiveHighlights+1
+elseif r.hl then r.hl:Destroy() r.hl=nil end
+end
+for obj in pairs(safeRecords) do if not wanted[obj] then clearSafe(obj) end end
+end
+
+local held,toggled,keyPressed=false,false,false
+local function matchKey(input)
+local k=string.lower(tostring(S.key))
+return string.lower(input.KeyCode.Name)==k or string.lower(input.UserInputType.Name)==k
+end
+connect(UIS.InputBegan,function(input,processed)
+if UIS:GetFocusedTextBox() or not matchKey(input) then return end
+if processed and input.UserInputType==Enum.UserInputType.Keyboard then return end
+if keyPressed then return end
+keyPressed=true
+held=true
+if S.activation=="Toggle" then toggled=not toggled end
+end)
+connect(UIS.InputEnded,function(input)
+if matchKey(input) then held=false keyPressed=false end
+end)
+local target,targetPart,lastAim,prevX,prevY=nil,nil,0,0,0
+local lastKey=S.key
+local lastMode=S.activation
+local function aimPosition(part)
+if part.Name=="Torso" then
+if S.part=="UpperTorso" then return part.CFrame:PointToWorldSpace(Vector3.new(0,part.Size.Y*.24,0)) end
+if S.part=="LowerTorso" then return part.CFrame:PointToWorldSpace(Vector3.new(0,-part.Size.Y*.24,0)) end
+end
+return part.Position
+end
+-- Predição local: estimativa cinemática limitada, sem mudar projéteis ou hitboxes.
+local prediction={part=nil,velocity=Vector3.zero,point=nil}
+function prediction.reset()
+prediction.part=nil
+prediction.velocity=Vector3.zero
+prediction.point=nil
+stats.predictionActive=false
+stats.predictionOffset=0
+end
+function prediction.offset(v,horizon,latency,strength,horizontal,vertical,adaptive)
+local speed=Vector3.new(v.X,0,v.Z).Magnitude
+local scale=adaptive and math.clamp(.7+speed/40,.7,1.35) or 1
+local seconds=math.clamp((horizon+latency)/1000*scale,0,.35)*strength/100
+local flat=Vector3.new(v.X,0,v.Z)*seconds*horizontal/100
+if flat.Magnitude>12 then flat=flat.Unit*12 end
+return flat+Vector3.new(0,math.clamp(v.Y*seconds*vertical/100,-5,5),0)
+end
+function prediction.position(part,character,dt)
+local pos=aimPosition(part)
+if not S.predOn or S.predStrength<=0 then prediction.reset() return pos end
+local root=character and character:FindFirstChild("HumanoidRootPart")
+local v=root and root:IsA("BasePart") and root.AssemblyLinearVelocity or part.AssemblyLinearVelocity
+if v.Magnitude>120 or v.Magnitude~=v.Magnitude then v=Vector3.zero end
+if prediction.part~=part then
+prediction.part=part
+prediction.velocity=v
+else
+local tau=.02+S.predSmooth/100*.24
+local alpha=S.predSmooth<=0 and 1 or 1-math.exp(-math.clamp(dt,0,.1)/tau)
+prediction.velocity=prediction.velocity:Lerp(v,alpha)
+end
+local offset=prediction.offset(prediction.velocity,S.predHorizon,S.predLatency,S.predStrength,S.predHorizontal,S.predVertical,S.predAdaptive)
+prediction.point=pos+offset
+stats.predictionActive=true
+stats.predictionOffset=offset.Magnitude
+return prediction.point
+end
+-- Teste matemático independente de qualquer jogador.
+do
+local straight=prediction.offset(Vector3.new(20,0,0),100,0,100,100,100,false)
+local zero=prediction.offset(Vector3.zero,100,100,100,100,100,true)
+local vertical=prediction.offset(Vector3.new(0,10,0),100,0,100,100,50,false)
+local disabled=prediction.offset(Vector3.new(20,10,0),100,0,0,100,100,true)
+stats.predictionSelfTest=math.abs(straight.X-2)<.001 and zero.Magnitude==0 and math.abs(vertical.Y-.5)<.001 and disabled.Magnitude==0
+end
+-- Liberação do alvo: utiliza o estado de queda replicado pelo jogo.
+local aimRelease={}
+function aimRelease.reason(valid,health,downed)
+if not valid then return "Alvo indisponível" end
+if health<=0 then return "Alvo eliminado" end
+if downed then return "Alvo derrubado" end
+return nil
+end
+function aimRelease.downed(plr)
+local rs=game:GetService("ReplicatedStorage")
+local all=rs:FindFirstChild("CharStats")
+local charStats=all and all:FindFirstChild(plr.Name)
+local value=charStats and charStats:FindFirstChild("Downed")
+return value~=nil and value:IsA("BoolValue") and value.Value
+end
+function aimRelease.current()
+if not target then return nil end
+local ch=target.Character
+local hum=ch and ch:FindFirstChildOfClass("Humanoid")
+local valid=target.Parent~=nil and hum~=nil and targetPart~=nil and targetPart:IsDescendantOf(ch)
+return aimRelease.reason(valid,hum and hum.Health or 0,aimRelease.downed(target))
+end
+function aimRelease.stop(reason)
+held=false toggled=false
+target,targetPart=nil,nil
+lastAim,prevX,prevY=0,0,0
+prediction.reset()
+stats.aimReleaseCount=(stats.aimReleaseCount or 0)+1
+stats.aimReleaseReason=reason
+end
+stats.aimReleaseSelfTest=aimRelease.reason(true,100,false)==nil and aimRelease.reason(true,0,false)=="Alvo eliminado" and aimRelease.reason(true,12,true)=="Alvo derrubado" and aimRelease.reason(false,0,false)=="Alvo indisponível"
+-- Mesmo centro em pixels para o círculo e a seleção; sem alterar o FOV da câmera.
+local aimFov={pool=newPool(layer(gui)),last=nil}
+function aimFov.resolve(viewport,cursor,firstPerson,locked,enabled)
+if not enabled or firstPerson or locked then return viewport/2 end
+return Vector2.new(math.clamp(cursor.X,0,viewport.X),math.clamp(cursor.Y,0,viewport.Y))
+end
+function aimFov.origin(cam)
+local character=LocalPlayer.Character
+local head=character and character:FindFirstChild("Head")
+local focusDistance=(cam.CFrame.Position-cam.Focus.Position).Magnitude
+local headDistance=head and head:IsA("BasePart") and (cam.CFrame.Position-head.Position).Magnitude or math.huge
+local firstPerson=LocalPlayer.CameraMode==Enum.CameraMode.LockFirstPerson or focusDistance<=1.15 or headDistance<=1.35
+local locked=UIS.MouseBehavior==Enum.MouseBehavior.LockCenter
+local point=aimFov.resolve(cam.ViewportSize,UIS:GetMouseLocation(),firstPerson,locked,S.fovFollowCursor)
+stats.fovCameraMode=firstPerson and "Primeira pessoa" or "Terceira pessoa"
+stats.fovCursorActive=S.fovFollowCursor and not firstPerson and not locked
+stats.fovCenter=point
+return point
+end
+function aimFov.draw(cam)
+local point=aimFov.origin(cam)
+local last=aimFov.last
+if last and last.visible==S.showFov and (not S.showFov or ((last.point-point).Magnitude<.25 and last.radius==S.fov and last.sides==S.sides and last.color==S.fovColor and last.width==S.fovThickness and last.alpha==S.fovAlpha)) then return end
+begin(aimFov.pool)
+if S.showFov then circle(aimFov.pool,point,S.fov,S.sides,S.fovColor,S.fovThickness,S.fovAlpha/100) end
+finish(aimFov.pool)
+aimFov.last={visible=S.showFov,point=point,radius=S.fov,sides=S.sides,color=S.fovColor,width=S.fovThickness,alpha=S.fovAlpha}
+end
+do
+local size=Vector2.new(1920,1080) local mouse=Vector2.new(600,400)
+stats.fovCursorSelfTest=aimFov.resolve(size,mouse,false,false,true)==mouse and aimFov.resolve(size,mouse,true,false,true)==size/2 and aimFov.resolve(size,mouse,false,true,true)==size/2 and aimFov.resolve(size,mouse,false,false,false)==size/2
+end
+local function candidate(plr,cam,origin)
+local ch,hum,root=info(plr)
+if not ch or hum.Health<=0 or (S.aimTeam and isTeam(plr)) or (S.aimFriends and friends[plr]) then return end
+if S.aimReleaseOnDown and aimRelease.downed(plr) then return end
+local pt=ch:FindFirstChild(S.part) or ((S.part=="UpperTorso" or S.part=="LowerTorso") and ch:FindFirstChild("Torso")) or root
+if not pt:IsA("BasePart") then return end
+local pos=aimPosition(pt)
+local dist=(pos-cam.CFrame.Position).Magnitude
+if dist>S.range then return end
+local px,front,on=screen(cam,pos)
+if not front or not on then return end
+local gap=(px-origin).Magnitude
+if gap>S.fov then return end
+if S.aimLOS and not visible(cam,ch,pos) then return end
+local score= S.priority=="Menor distância" and dist or S.priority=="Menor vida" and hum.Health+gap*.001 or gap
+return pt,score
+end
+local function choose(cam)
+local origin=aimFov.origin(cam)
+if S.stabilize and target then
+local p=candidate(target,cam,origin)
+if p then targetPart=p return end
+end
+local best=math.huge
+target,targetPart=nil,nil
+for p in pairs(records) do
+local pt,score=candidate(p,cam,origin)
+if pt and score<best then best=score target=p targetPart=pt end
+end
+end
+local function aimStep(dt)
+local cam=Workspace.CurrentCamera
+if not alive or not cam then return end
+if lastKey~=S.key or lastMode~=S.activation then held=false toggled=false keyPressed=false lastKey=S.key lastMode=S.activation end
+local active=S.aim and (S.activation=="Toggle" and toggled or S.activation=="Hold" and held) and not UIS:GetFocusedTextBox()
+if active then
+-- Verifica antes da seleção para não trocar de inimigo após ele cair.
+if S.aimReleaseOnDown and target then
+local reason=aimRelease.current()
+if reason then aimRelease.stop(reason) return end
+end
+if os.clock()-lastAim>=1/math.max(S.aimRate,1) then choose(cam) lastAim=os.clock() end
+if S.aimReleaseOnDown and target then
+local reason=aimRelease.current()
+if reason then aimRelease.stop(reason) return end
+end
+if target and targetPart and targetPart.Parent then
+local hum=target.Character and target.Character:FindFirstChildOfClass("Humanoid")
+if hum and hum.Health>0 then
+local point=prediction.position(targetPart,target.Character,dt)
+-- Keep normal visibility and range constraints if the lead runs outside a valid area.
+if (point-cam.CFrame.Position).Magnitude>S.range or (S.aimLOS and prediction.point and not visible(cam,target.Character,point)) then
+point=aimPosition(targetPart)
+prediction.point=nil stats.predictionActive=false stats.predictionOffset=0
+end
+local delta=point-cam.CFrame.Position
+if delta.Magnitude>.01 then
+local dir=cam.CFrame:VectorToObjectSpace(delta.Unit)
+local pitch=math.atan2(dir.Y,math.sqrt(dir.X*dir.X+dir.Z*dir.Z))
+local yaw=math.atan2(-dir.X,-dir.Z)
+local adapt=S.adaptive and math.clamp((math.abs(pitch)+math.abs(yaw))*4+.65,.65,1.75) or 1
+local motion=math.clamp(dt,0,.05)*S.follow*adapt*S.strength/100*S.intensity/100*S.sensitivity/100*S.response/100
+local x=yaw*(1-math.exp(-motion*6/math.max(S.sx,1)))
+local y=pitch*(1-math.exp(-motion*6/math.max(S.sy,1)))
+local limit=math.rad(S.maxTurn)*math.clamp(dt,0,.05)
+x=math.clamp(x,-limit,limit) y=math.clamp(y,-limit,limit)
+if S.antiJerk then x=prevX+(x-prevX)*.65 y=prevY+(y-prevY)*.65 end
+prevX,prevY=x,y
+cam.CFrame=cam.CFrame*CFrame.Angles(y,x,0)
+end
+else target,targetPart=nil,nil prediction.reset() end
+else target,targetPart=nil,nil prediction.reset() end
+else
+target,targetPart=nil,nil prevX,prevY=0,0 lastAim=0 prediction.reset()
+end
+end
+local crossPool=newPool(layer(gui))
+local function drawCrosshair(cam)
+begin(crossPool)
+if not S.crossOn or (S.crossArmed and not (LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Tool"))) then
+finish(crossPool) stats.crosshairPieces=0 return
+end
+local center=S.crossCenter=="Cursor" and UIS:GetMouseLocation() or cam.ViewportSize/2
+center=center+Vector2.new(S.crossOffsetX,S.crossOffsetY)
+local color=S.crossRainbow and Color3.fromHSV((os.clock()*S.crossRainbowSpeed/100)%1,.95,1) or S.crossColor
+local alpha=S.crossAlpha/100
+local rad=math.rad(S.crossRotation)
+local cs,sn=math.cos(rad),math.sin(rad)
+local function pos(x,y) return center+Vector2.new(x*cs-y*sn,x*sn+y*cs) end
+local spread=0
+if S.crossDynamic then
+local char=LocalPlayer.Character local root=char and char:FindFirstChild("HumanoidRootPart")
+if root then spread=math.clamp(root.AssemblyLinearVelocity.Magnitude/30,0,1)*S.crossSpread end
+end
+local sz=S.crossSize+spread*.4
+local gap=S.crossGap+spread
+local len=S.crossLength
+local thick=S.crossThickness
+local function seg(x,y,X,Y)
+local a,b=pos(x,y),pos(X,Y)
+if S.crossGlow then line(crossPool,a,b,color,thick+S.crossGlowSize*2,math.max(alpha,.75)) end
+if S.crossOutline then line(crossPool,a,b,S.crossOutlineColor,thick+S.crossOutlineThickness*2,alpha) end
+line(crossPool,a,b,color,thick,alpha)
+end
+local function centerDot(r)
+if S.crossGlow then dot(crossPool,center,r+S.crossGlowSize,color,math.max(alpha,.75)) end
+if S.crossOutline then dot(crossPool,center,r+S.crossOutlineThickness,S.crossOutlineColor,alpha) end
+dot(crossPool,center,r,color,alpha)
+end
+local function polygon(n,r,offset)
+local angle=offset or -math.pi/2
+for j=0,n-1 do
+local a=angle+j*2*math.pi/n local b=angle+(j+1)*2*math.pi/n
+seg(math.cos(a)*r,math.sin(a)*r,math.cos(b)*r,math.sin(b)*r)
+end
+end
+local function arms(count,startAngle,inner,outer)
+for j=0,count-1 do
+local a=startAngle+j*2*math.pi/count
+local x,y=math.cos(a),math.sin(a)
+seg(x*inner,y*inner,x*outer,y*outer)
+end
+end
+local function corners(radius,width,inside)
+for _,x in ipairs({-1,1}) do for _,y in ipairs({-1,1}) do
+local endX=x*(radius+(inside and -width or width))
+local endY=y*(radius+(inside and -width or width))
+seg(x*radius,y*radius,endX,y*radius)
+seg(x*radius,y*radius,x*radius,endY)
+end end
+end
+local mode=S.crossStyle
+local drewDot=false
+if mode=="Ponto" then centerDot(S.crossDotSize) drewDot=true
+elseif mode=="Quadrado" or mode=="Quadrado com ponto" then polygon(4,sz*math.sqrt(2),math.pi/4)
+elseif mode=="Círculo" or mode=="Círculo com ponto" then polygon(S.crossSides,sz,0)
+elseif mode=="Cruz" then arms(4,0,0,len+sz*.3)
+elseif mode=="Cruz com ponto" or mode=="Cruz aberta" then arms(4,0,gap,gap+len)
+elseif mode=="T" then seg(-sz,0,sz,0) seg(0,gap,0,gap+len)
+elseif mode=="T invertido" then seg(-sz,0,sz,0) seg(0,-gap,0,-gap-len)
+elseif mode=="X" then arms(4,math.pi/4,0,gap+len)
+elseif mode=="Diamante" or mode=="Diamante com ponto" then polygon(4,sz,0)
+elseif mode=="Chevron" then seg(-sz,sz*.5,0,-sz*.5) seg(0,-sz*.5,sz,sz*.5)
+elseif mode=="V" then seg(-sz,-sz*.5,0,sz*.5) seg(0,sz*.5,sz,-sz*.5)
+elseif mode=="Triângulo" then polygon(3,sz,-math.pi/2)
+elseif mode=="Triângulo invertido" then polygon(3,sz,math.pi/2)
+elseif mode=="Hexágono" then polygon(6,sz,0)
+elseif mode=="Octógono" then polygon(8,sz,math.pi/8)
+elseif mode=="Anel duplo" then polygon(S.crossSides,sz,0) polygon(S.crossSides,sz+math.max(gap,3),0)
+elseif mode=="Cantos 4" then corners(sz,math.min(len,sz),true)
+elseif mode=="Cantos internos" then corners(math.max(gap,2),len,false)
+elseif mode=="Mira tática" then polygon(S.crossSides,sz,0) arms(4,0,sz+2,sz+len+2) centerDot(S.crossDotSize) drewDot=true
+elseif mode=="Mira sniper" then arms(4,0,gap,sz+len+gap) arms(4,math.pi/4,sz*.8,sz+2) centerDot(S.crossDotSize) drewDot=true
+elseif mode=="Cruz diagonal aberta" then arms(4,math.pi/4,gap,gap+len)
+elseif mode=="Linha horizontal" then seg(-sz,0,-gap,0) seg(gap,0,sz,0)
+elseif mode=="Linha vertical" then seg(0,-sz,0,-gap) seg(0,gap,0,sz)
+elseif mode=="Retículo grade" then
+seg(-sz,0,sz,0) seg(0,-sz,0,sz)
+for _,n in ipairs({-1,1}) do seg(n*sz*.5,-sz*.25,n*sz*.5,sz*.25) seg(-sz*.25,n*sz*.5,sz*.25,n*sz*.5) end
+elseif mode=="Flecha dupla" then
+for _,n in ipairs({-1,1}) do seg(n*gap,0,n*(gap+len),-len*.55) seg(n*gap,0,n*(gap+len),len*.55) end
+elseif mode=="Estrela 8" then arms(8,0,gap,gap+len)
+end
+if not drewDot and (S.crossDot or mode=="Cruz com ponto" or mode=="Quadrado com ponto" or mode=="Círculo com ponto" or mode=="Diamante com ponto") then centerDot(S.crossDotSize) end
+finish(crossPool)
+stats.crosshairPieces=crossPool.lc+crossPool.dc
+end
+
+local adminGroup=game.CreatorType==Enum.CreatorType.Group and game.CreatorId or 0
+local roleCache={}
+local pending={}
+local nextTry={}
+local previouslyHigh={}
+local lastAdminName="Nenhum"
+local adminHits=0
+local adminExiting=false
+local adminUpdated=-math.huge
+local adminPanel=frame(gui)
+adminPanel.Name="SafeAdminBoard"
+adminPanel.Size=UDim2.fromOffset(265,126)
+adminPanel.Position=UDim2.fromOffset(18,135)
+adminPanel.BackgroundColor3=Color3.fromRGB(16,20,29)
+adminPanel.BackgroundTransparency=.10
+local adminCorner=Instance.new("UICorner")
+adminCorner.CornerRadius=UDim.new(0,9) adminCorner.Parent=adminPanel
+local adminStroke=Instance.new("UIStroke")
+adminStroke.Thickness=1 adminStroke.Color=Color3.fromRGB(75,100,125) adminStroke.Parent=adminPanel
+local function adminText(name,y,height,size,bold)
+local t=Instance.new("TextLabel")
+t.Name=name t.Position=UDim2.fromOffset(10,y) t.Size=UDim2.new(1,-20,0,height)
+t.TextXAlignment=Enum.TextXAlignment.Left
+t.TextYAlignment=Enum.TextYAlignment.Top
+t.TextWrapped=true t.BackgroundTransparency=1
+t.Font=bold and Enum.Font.GothamBold or Enum.Font.Gotham
+t.TextSize=size t.TextColor3=Color3.fromRGB(235,240,248)
+t.Parent=adminPanel return t
+end
+local adminTitle=adminText("Title",9,17,13,true)
+local adminNumbers=adminText("Counts",30,18,12,false)
+local adminLast=adminText("Last",51,34,12,false)
+local adminList=adminText("Current",87,34,11,false)
+adminTitle.Text="MONITOR DE CARGOS"
+adminTest=function()
+Library:Notify("TESTE: alerta de cargo público elevado (simulado, sem desconectar).",5)
+end
+local function scanRole(p)
+if p==LocalPlayer or adminGroup<=0 or roleCache[p] or pending[p] or (nextTry[p] and nextTry[p]>os.clock()) then return end
+pending[p]=true
+task.spawn(function()
+local good,rank=pcall(function() return p:GetRankInGroup(adminGroup) end)
+local goodRole,role=pcall(function() return p:GetRoleInGroup(adminGroup) end)
+if not alive or not p.Parent then pending[p]=nil return end
+pending[p]=nil
+if good and type(rank)=="number" then
+roleCache[p]={rank=rank,role=goodRole and tostring(role) or "Cargo público"}
+else
+nextTry[p]=os.clock()+30
+stats.adminQueryErrors=(stats.adminQueryErrors or 0)+1
+end
+end)
+end
+connect(Players.PlayerAdded,function(p) if S.adminMonitor then scanRole(p) end end)
+connect(Players.PlayerRemoving,function(p)
+roleCache[p]=nil pending[p]=nil nextTry[p]=nil previouslyHigh[p]=nil
+end)
+local function drawAdmin()
+if os.clock()-adminUpdated<.2 then return end
+adminUpdated=os.clock()
+adminPanel.Visible=S.adminBoard and S.adminMonitor
+if not S.adminMonitor then
+stats.adminHigh=0 stats.adminMonitored=0
+previouslyHigh={}
+adminExiting=false
+return
+end
+local highs={}
+local monitored=0
+local waiting=0
+for _,p in ipairs(Players:GetPlayers()) do
+if p~=LocalPlayer then
+scanRole(p)
+local r=roleCache[p]
+if r then
+monitored=monitored+1
+if r.rank>=S.adminMinRank then
+table.insert(highs,{p=p,rank=r.rank,role=r.role})
+if not previouslyHigh[p] then
+previouslyHigh[p]=true adminHits=adminHits+1 lastAdminName=p.Name.." · "..r.role
+if S.adminAlerts then Library:Notify("Cargo elevado: "..lastAdminName.." (rank "..r.rank..")",8) end
+end
+else previouslyHigh[p]=nil end
+elseif pending[p] then waiting=waiting+1 end
+end
+end
+table.sort(highs,function(a,b) return a.rank>b.rank end)
+stats.adminHigh=#highs stats.adminMonitored=monitored stats.adminPending=waiting stats.adminDetections=adminHits
+adminPanel.BackgroundTransparency=1-S.adminBoardOpacity/100
+adminTitle.Text=adminGroup>0 and "MONITOR DE CARGOS PÚBLICOS" or "GRUPO CRIADOR NÃO DISPONÍVEL"
+adminTitle.TextColor3=#highs>0 and S.adminAlertColor or Color3.fromRGB(160,230,200)
+adminNumbers.Text="Verificados: "..monitored.."  |  Cargos altos: "..#highs.."  |  "..waiting.." pend."
+adminLast.Text="Último alerta: "..lastAdminName
+if #highs>0 then
+adminList.Text=highs[1].p.Name.." · "..highs[1].role.." ("..highs[1].rank..")"..(#highs>1 and (" +"..(#highs-1)) or "")
+adminList.TextColor3=S.adminAlertColor
+else
+adminList.Text="Nenhum cargo acima do limite confirmado."
+adminList.TextColor3=Color3.fromRGB(170,185,200)
+end
+if not S.adminAutoExit then adminExiting=false end
+if S.adminAutoExit and not adminExiting and #highs>0 then
+adminExiting=true
+LocalPlayer:Kick("Saída automática ativada: cargo público elevado detectado ("..highs[1].role..").")
+end
+end
+
+local recoilTool=nil
+local recoilBinding=nil
+local recoilScanning=false
+local recoilGeneration=0
+local recoilRetry=0
+local recoilSample=nil
+local recoilSampleTool=nil
+local recoilSampleStrength=0
+local recoilSampleName="CriminalityHubV67_RecoilSample"
+stats.recoilReady=false
+stats.recoilFrames=0
+stats.recoilWeapon="Sem arma"
+stats.recoilStatus="Aguardando arma"
+local function equippedGun()
+local ch=LocalPlayer.Character
+if not ch then return nil end
+for _,obj in ipairs(ch:GetChildren()) do
+if obj:IsA("Tool") then
+local values=obj:FindFirstChild("Values")
+if obj:FindFirstChild("Gun") and values and values:FindFirstChild("Ammo") then return obj end
+end
+end
+return nil
+end
+local function validBinding(b,tool,cam)
+return b and b.cam==cam and b.state and not b.state.disconnected
+and typeof(b.state.firePos)=="Instance" and b.state.firePos:IsDescendantOf(tool)
+end
+local function searchRecoil(tool,cam)
+if recoilScanning or os.clock()<recoilRetry then return end
+recoilScanning=true
+recoilRetry=os.clock()+1.25
+local generation=recoilGeneration
+task.spawn(function()
+local ok,found=pcall(function()
+local pool=getgc()
+for index,fn in ipairs(pool) do
+if not alive or generation~=recoilGeneration then return nil end
+if index%1000==0 and tool~=equippedGun() then return nil end
+if type(fn)=="function" and not iscclosure(fn) and debug.info(fn,"n")=="updtCam" then
+local up=getupvalues(fn)
+local spring,state,camera=up[1],up[3],up[4]
+if type(spring)=="table" and type(state)=="table" and camera==cam
+and typeof(spring.p)=="Vector3" and type(state.FFPS)=="number"
+and typeof(state.firePos)=="Instance" and state.firePos:IsDescendantOf(tool) and not state.disconnected then
+return {spring=spring,state=state,cam=camera}
+end
+end
+if index%4000==0 then task.wait() end
+end
+return nil
+end)
+if not alive or generation~=recoilGeneration then return end
+recoilScanning=false
+if ok and found then
+recoilBinding=found
+stats.recoilReady=true
+stats.recoilStatus="Controlador detectado"
+else
+stats.recoilReady=false
+stats.recoilStatus=ok and "Aguardando controlador" or "Controlador indisponível"
+if not ok then stats.recoilScanError=tostring(found) end
+end
+end)
+end
+local function sampleRecoil(dt)
+recoilSample=nil recoilSampleTool=nil
+if not alive then return end
+local cam=Workspace.CurrentCamera
+if not cam then return end
+local tool=equippedGun()
+if tool~=recoilTool then
+recoilGeneration=recoilGeneration+1
+recoilTool=tool recoilBinding=nil recoilScanning=false recoilRetry=0
+stats.recoilReady=false stats.recoilWeapon=tool and tool.Name or "Sem arma"
+end
+if not tool then stats.recoilStatus="Aguardando arma" return end
+if not validBinding(recoilBinding,tool,cam) then
+recoilBinding=nil stats.recoilReady=false
+searchRecoil(tool,cam)
+return
+end
+stats.recoilReady=true
+stats.recoilStatus="Controlador detectado"
+if not S.recoilOn then return end
+local p=recoilBinding.spring.p
+local fps=recoilBinding.state.FFPS
+if typeof(p)~="Vector3" or type(fps)~="number" or p.Magnitude<.0001 then
+stats.recoilAngular=0
+return
+end
+local factor=math.clamp(dt,0,.1)*math.clamp(fps,1,60)
+local x,y,z=math.clamp(p.X*factor,-.35,.35),math.clamp(p.Y*factor,-.35,.35),math.clamp(p.Z*factor,-.35,.35)
+recoilSample=CFrame.Angles(x,y,z):Inverse()
+recoilSampleTool=tool
+recoilSampleStrength=math.clamp(S.recoilStrength,1,100)/100
+stats.recoilAngular=math.deg(Vector3.new(x,y,z).Magnitude)
+end
+local function applyRecoil(cam)
+if not S.recoilOn or not recoilSample or recoilSampleTool~=equippedGun() or cam~=Workspace.CurrentCamera then return end
+local undo=CFrame.new():Lerp(recoilSample,recoilSampleStrength)
+cam.CFrame=cam.CFrame*undo
+stats.recoilFrames=stats.recoilFrames+1
+stats.recoilLastPower=math.floor(recoilSampleStrength*100)
+recoilSample=nil
+end
+
+local SoundService=game:GetService("SoundService")
+local ContentProvider=game:GetService("ContentProvider")
+local extraFolder=Instance.new("Folder")
+extraFolder.Name="CriminalityHubV67_Extras"
+extraFolder.Parent=Workspace
+local hitPool=newPool(layer(gui))
+local soundCache={}
+local soundLoading={}
+local soundFailed={}
+local nativeGroups={}
+local nativeConnections={}
+local nativeSounds={}
+local nativeRefresh=0
+local mutedGroup=Instance.new("SoundGroup")
+mutedGroup.Name="CriminalityHubV67_MutedNativeHits"
+mutedGroup.Volume=0
+mutedGroup.Parent=SoundService
+local hitTime=-math.huge
+local hitIsHead=false
+local previewUntil=0
+local lastHitAt=-math.huge
+local ignoreNativeUntil=0
+local activeTool=nil
+local toolConnections={}
+local hitSignalsAvailable=false
+local ammoLast=nil
+local lastShotTick=nil
+local trails={}
+local viewSaved={}
+local currentView=nil
+stats.hitCount=0 stats.hitSoundsPlayed=0 stats.hitSoundReady=false
+stats.tracersCreated=0 stats.tracerPreviewCount=0 stats.tracersActive=0 stats.viewmodelParts=0
+local function synthWave(preset)
+local sampleRate=22050
+local duration=({["Bolha"]=.13,["Pop seco"]=.085,["Clique"]=.055,["Metal"]=.19,["Cyber"]=.14,["Cristal"]=.19,["Retro 8-bit"]=.12,["Gota"]=.13,["Laser"]=.14,["Sino curto"]=.27,["Madeira"]=.1,["Impacto grave"]=.18})[preset] or .1
+local n=math.floor(duration*sampleRate)
+local out={}
+local rng=Random.new(5289)
+local tau=math.pi*2
+local function sin(hz,t) return math.sin(tau*hz*t) end
+for i=0,n-1 do
+local t=i/sampleRate
+local u=t/duration
+local noise=rng:NextNumber(-1,1)
+local y=0
+if preset=="Bolha" then
+y=(math.sin(tau*(410*t+5300*t*t))*.86+sin(1700,t)*.13)*math.exp(-24*t)+noise*.12*math.exp(-130*t)
+elseif preset=="Pop seco" then
+y=(noise*.7+sin(190,t)*.65)*math.exp(-65*t)
+elseif preset=="Clique" then
+y=(noise*.8+sin(2300,t)*.4)*math.exp(-95*t)
+elseif preset=="Metal" then
+y=(sin(930,t)*.5+sin(1741,t)*.3+sin(2670,t)*.18)*math.exp(-21*t)+noise*.1*math.exp(-80*t)
+elseif preset=="Cyber" then
+y=math.sin(tau*(1800*t-3900*t*t))*.75*math.exp(-23*t)+sin(480,t)*.23*math.exp(-30*t)
+elseif preset=="Cristal" then
+y=(sin(1540,t)*.6+sin(2367,t)*.23+sin(3251,t)*.15)*math.exp(-18*t)
+elseif preset=="Retro 8-bit" then
+local hz=u<.3 and 1100 or (u<.65 and 760 or 540)
+y=(sin(hz,t)>=0 and .62 or -.62)*math.exp(-25*t)
+elseif preset=="Gota" then
+y=math.sin(tau*(250*t+2800*t*t))*.85*math.exp(-27*t)+sin(890,t)*.14*math.exp(-40*t)
+elseif preset=="Laser" then
+y=math.sin(tau*(2400*t-6800*t*t))*.8*math.exp(-23*t)
+elseif preset=="Sino curto" then
+y=(sin(800,t)*.54+sin(1667,t)*.28+sin(2480,t)*.14)*math.exp(-14*t)
+elseif preset=="Madeira" then
+y=(sin(310,t)*.56+sin(731,t)*.26+noise*.25)*math.exp(-45*t)
+elseif preset=="Impacto grave" then
+y=math.sin(tau*(150*t-250*t*t))*.85*math.exp(-21*t)+noise*.13*math.exp(-65*t)
+else y=sin(600,t)*math.exp(-35*t) end
+local taper=math.min(1,i/22)*math.min(1,(n-1-i)/math.max(1,sampleRate*.008))
+local sample=math.floor(math.clamp(y*taper,-.98,.98)*29000)
+out[#out+1]=string.pack("<i2",sample)
+end
+local pcm=table.concat(out)
+return "RIFF"..string.pack("<I4",36+#pcm).."WAVEfmt "..string.pack("<I4I2I2I4I4I2I2",16,1,1,sampleRate,sampleRate*2,2,16).."data"..string.pack("<I4",#pcm)..pcm
+end
+local function nativeSoundId()
+local core=LocalPlayer.PlayerGui:FindFirstChild("CoreGUI")
+local obj=core and core:FindFirstChild("HitmarkerSound")
+return obj and obj:IsA("Sound") and obj.SoundId or nil
+end
+local function requestSound(name)
+local entry=soundCache[name]
+if entry and entry.Parent then return entry end
+if soundLoading[name] or soundFailed[name] then return nil end
+soundLoading[name]=true
+task.spawn(function()
+local snd
+local ok,err=pcall(function()
+local id
+if name=="Original" then
+id=nativeSoundId()
+if not id or id=="" then error("Som original indisponível") end
+else
+local index=table.find(hitPresets,name)
+if not index then error("Preset inválido") end
+local path="CriminalityHubV54_Hit_"..index..".wav"
+writefile(path,synthWave(name))
+id=getcustomasset(path)
+if type(id)~="string" or id=="" then error("O executor não retornou o asset de áudio") end
+end
+if not alive then return end
+snd=Instance.new("Sound")
+snd.Name="CriminalityHubV67_Hit_"..tostring(table.find(hitPresets,name) or 1)
+snd.SoundId=id
+snd.Volume=S.hitVolume/100
+snd.PlaybackSpeed=S.hitPitch/100
+snd.Parent=SoundService
+soundCache[name]=snd
+pcall(function() ContentProvider:PreloadAsync({snd}) end)
+end)
+soundLoading[name]=nil
+if not ok then
+soundFailed[name]=true
+stats.hitAudioError=tostring(err)
+if snd then snd:Destroy() end
+soundCache[name]=nil
+end
+end)
+return nil
+end
+local function soundReady(name)
+local snd=soundCache[name]
+return snd and snd.Parent and snd.IsLoaded
+end
+local function playHitPreset(name)
+local snd=requestSound(name)
+if not snd or not snd.IsLoaded then return false end
+snd.Volume=S.hitVolume/100
+snd.PlaybackSpeed=S.hitPitch/100
+snd:Stop()
+snd.TimePosition=0
+snd:Play()
+stats.hitSoundsPlayed=stats.hitSoundsPlayed+1
+stats.lastHitSound=name
+return true
+end
+local function desiredSound(head)
+return head and S.hitHeadSeparate and S.hitHeadPreset or S.hitPreset
+end
+local function onHit(head,source)
+if not alive or os.clock()<ignoreNativeUntil then return end
+local now=os.clock()
+if now-lastHitAt<.035 then
+if head then hitIsHead=true end
+return
+end
+lastHitAt=now hitTime=now hitIsHead=head==true
+stats.hitCount=stats.hitCount+1
+if S.hitSound then
+local preset=desiredSound(head)
+if preset~="Original" then playHitPreset(preset) end
+end
+end
+local function restoreGroup(obj)
+local old=nativeGroups[obj]
+if old then
+if obj.Parent and obj.SoundGroup==mutedGroup then obj.SoundGroup=old.group end
+nativeGroups[obj]=nil
+end
+end
+local function clearNative()
+for _,c in ipairs(nativeConnections) do c:Disconnect() end
+nativeConnections={}
+for _,obj in ipairs(nativeSounds) do restoreGroup(obj) end
+nativeSounds={}
+end
+local function refreshNative()
+if os.clock()-nativeRefresh<.3 then return end
+nativeRefresh=os.clock()
+local core=LocalPlayer.PlayerGui:FindFirstChild("CoreGUI")
+local new={}
+if core then
+for _,n in ipairs({"HitmarkerSound","HeadshotSound"}) do
+local obj=core:FindFirstChild(n)
+if obj and obj:IsA("Sound") then table.insert(new,obj) end
+end
+end
+local same=#new==#nativeSounds
+if same then for i,v in ipairs(new) do if v~=nativeSounds[i] then same=false break end end end
+if not same then
+clearNative()
+nativeSounds=new
+for _,obj in ipairs(nativeSounds) do
+local c=obj.Played:Connect(function()
+if not hitSignalsAvailable then onHit(obj.Name=="HeadshotSound","native") end
+end)
+table.insert(nativeConnections,c)
+end
+end
+if S.hitSound then
+requestSound(S.hitPreset)
+if S.hitHeadSeparate then requestSound(S.hitHeadPreset) end
+end
+stats.hitSoundReady=S.hitPreset=="Original" or soundReady(S.hitPreset)==true
+for _,obj in ipairs(nativeSounds) do
+local preset=desiredSound(obj.Name=="HeadshotSound")
+local mute=S.hitSound and S.hitReplace and preset~="Original" and soundReady(preset)==true
+if mute then
+if not nativeGroups[obj] then nativeGroups[obj]={group=obj.SoundGroup} end
+if obj.SoundGroup~=mutedGroup then obj.SoundGroup=mutedGroup end
+else restoreGroup(obj) end
+end
+end
+hitPreview=function()
+hitTime=os.clock() hitIsHead=false previewUntil=os.clock()+S.hitDuration/1000
+local name=S.hitPreset
+task.spawn(function()
+requestSound(name)
+local stop=os.clock()+3
+while alive and not soundReady(name) and not soundFailed[name] and os.clock()<stop do task.wait(.05) end
+if not alive then return end
+if playHitPreset(name) then
+Library:Notify("Prévia do som: "..name,2)
+else
+local original=nativeSoundId()
+requestSound("Original")
+local deadline=os.clock()+2
+while alive and original and not soundReady("Original") and os.clock()<deadline do task.wait(.05) end
+if alive and playHitPreset("Original") then Library:Notify("Som local não carregou; usando som original.",4)
+elseif alive then Library:Notify("Som não disponível neste executor.",4) end
+end
+end)
+end
+local function drawHit(cam)
+begin(hitPool)
+local duration=math.max(.08,S.hitDuration/1000)
+local elapsed=os.clock()-hitTime
+if (S.hitVisual or os.clock()<previewUntil) and elapsed<duration then
+local center=cam.ViewportSize/2
+if S.crossCenter=="Cursor" then center=UIS:GetMouseLocation() end
+center=center+Vector2.new(S.crossOffsetX,S.crossOffsetY)
+local alpha=math.clamp(S.hitAlpha/100+(S.hitFade and elapsed/duration*(1-S.hitAlpha/100) or 0),0,1)
+local col=hitIsHead and S.hitHeadColor or S.hitColor
+local gap=S.hitGap local size=S.hitSize local width=S.hitWidth
+if S.hitStyle=="Anel" then circle(hitPool,center,gap+size,32,col,width,alpha)
+elseif S.hitStyle=="Diamante" then
+local r=gap+size
+local pts={center+Vector2.new(0,-r),center+Vector2.new(r,0),center+Vector2.new(0,r),center+Vector2.new(-r,0)}
+for i=1,4 do line(hitPool,pts[i],pts[i%4+1],col,width,alpha) end
+else
+local offset=S.hitStyle=="X" and math.pi/4 or 0
+for i=0,3 do
+local a=offset+i*math.pi/2 local d=Vector2.new(math.cos(a),math.sin(a))
+line(hitPool,center+d*gap,center+d*(gap+size),col,width,alpha)
+end
+end
+end
+finish(hitPool)
+stats.hitMarkerPieces=hitPool.lc
+end
+local function removeTrail(index)
+local t=trails[index]
+if t then
+if t.p0 then t.p0:Destroy() end
+if t.p1 then t.p1:Destroy() end
+table.remove(trails,index)
+end
+end
+local function createTrail(startPos,endPos,isPreview)
+if (endPos-startPos).Magnitude<.05 then return end
+while #trails>=45 do removeTrail(1) end
+local function anchor(at)
+local p=Instance.new("Part")
+p.Name="TracerAnchor" p.Size=Vector3.new(.05,.05,.05) p.Position=at
+p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false
+p.Transparency=1 p.CastShadow=false p.Parent=extraFolder
+local a=Instance.new("Attachment") a.Parent=p
+return p,a
+end
+local p0,a0=anchor(startPos)
+local p1,a1=anchor(endPos)
+local b=Instance.new("Beam")
+b.Name="CriminalityHubV67_BulletTracer" b.Attachment0=a0 b.Attachment1=a1
+b.FaceCamera=true b.Segments=1 b.LightEmission=1 b.LightInfluence=0
+b.Width0=S.shotTracerWidth b.Width1=S.shotTracerWidth
+b.Color=ColorSequence.new(S.shotTracerColor)
+b.Transparency=NumberSequence.new(S.shotTracerAlpha/100)
+b.Parent=p0
+table.insert(trails,{p0=p0,p1=p1,beam=b,start=os.clock(),life=S.shotTracerTime,preview=isPreview})
+if isPreview then stats.tracerPreviewCount=stats.tracerPreviewCount+1 else stats.tracersCreated=stats.tracersCreated+1 end
+end
+local tracerParams=RaycastParams.new()
+tracerParams.FilterType=Enum.RaycastFilterType.Exclude
+tracerParams.IgnoreWater=true
+local function shotVisual(tool)
+if not alive or not S.shotTracer or tool~=equippedGun() then return end
+local cam=Workspace.CurrentCamera
+if not cam then return end
+local vm=cam:FindFirstChild("ViewModel")
+local fire=vm and vm:FindFirstChild("FirePos",true)
+if not (fire and fire:IsA("Attachment")) then
+local handle=tool:FindFirstChild("WeaponHandle")
+fire=handle and handle:FindFirstChild("FirePos")
+end
+if not (fire and fire:IsA("Attachment")) and recoilBinding and recoilBinding.state then
+fire=recoilBinding.state.firePos
+end
+local muzzle=fire and fire:IsA("Attachment") and fire.WorldPosition or cam.CFrame.Position+cam.CFrame.LookVector*2
+local look=cam.CFrame.LookVector
+local origin=cam.CFrame.Position
+if S.shotTracerDirection=="Cursor" then
+local m=UIS:GetMouseLocation()
+local ray=cam:ViewportPointToRay(m.X,m.Y)
+look=ray.Direction origin=ray.Origin
+elseif S.shotTracerDirection=="Direção do cano" and fire and fire:IsA("Attachment") then
+look=fire.WorldCFrame.LookVector origin=muzzle
+end
+local ignored={cam,extraFolder}
+if LocalPlayer.Character then table.insert(ignored,LocalPlayer.Character) end
+tracerParams.FilterDescendantsInstances=ignored
+local hit=Workspace:Raycast(origin,look.Unit*S.shotTracerRange,tracerParams)
+local target=hit and hit.Position or origin+look.Unit*S.shotTracerRange
+local delta=target-muzzle
+if delta.Magnitude<.05 then return end
+local dist=math.min(delta.Magnitude,S.shotTracerRange)
+local second=Workspace:Raycast(muzzle,delta.Unit*dist,tracerParams)
+local endpoint=second and second.Position or muzzle+delta.Unit*dist
+createTrail(muzzle,endpoint,false)
+end
+tracePreview=function()
+local cam=Workspace.CurrentCamera
+if not cam then return end
+local start=cam.CFrame.Position+cam.CFrame.LookVector*2+cam.CFrame.RightVector*.55-cam.CFrame.UpVector*.55
+local finishPos=cam.CFrame.Position+cam.CFrame.LookVector*30
+createTrail(start,finishPos,true)
+end
+local function drawTrails()
+local now=os.clock()
+for i=#trails,1,-1 do
+local d=trails[i]
+local progress=(now-d.start)/math.max(.05,d.life)
+if progress>=1 or (not S.shotTracer and not d.preview) or not d.beam.Parent then
+removeTrail(i)
+else
+local alpha=S.shotTracerAlpha/100
+local col=S.shotTracerRGB and Color3.fromHSV((now*.6)%1,1,1) or S.shotTracerColor
+d.beam.Color=ColorSequence.new(col)
+d.beam.Width0=S.shotTracerWidth d.beam.Width1=S.shotTracerWidth
+d.beam.Transparency=NumberSequence.new(math.clamp(alpha+(S.shotTracerFade and progress*(1-alpha) or 0),0,1))
+end
+end
+stats.tracersActive=#trails
+end
+local function clearTool()
+for _,c in ipairs(toolConnections) do c:Disconnect() end
+toolConnections={} activeTool=nil hitSignalsAvailable=false ammoLast=nil lastShotTick=nil
+end
+local function refreshTool()
+local char=LocalPlayer.Character
+local tool=char and char:FindFirstChildOfClass("Tool")
+if tool==activeTool then return end
+clearTool()
+activeTool=tool
+if not tool then return end
+local function hitArg(a)
+local head=(typeof(a)=="Instance" and a.Name=="Head") or a=="Head" or a==true
+onHit(head,"tool")
+end
+local h1=tool:FindFirstChild("Hitmarker")
+local h2=tool:FindFirstChild("Hitmarker2")
+if h1 and h1:IsA("BindableEvent") then
+table.insert(toolConnections,h1.Event:Connect(hitArg))
+hitSignalsAvailable=true
+end
+if h2 and h2:IsA("RemoteEvent") then
+table.insert(toolConnections,h2.OnClientEvent:Connect(hitArg))
+hitSignalsAvailable=true
+end
+local values=tool:FindFirstChild("Values")
+local ammo=values and values:FindFirstChild("Ammo")
+if ammo and (ammo:IsA("IntConstrainedValue") or ammo:IsA("IntValue") or ammo:IsA("NumberValue")) then
+ammoLast=ammo.Value
+table.insert(toolConnections,ammo:GetPropertyChangedSignal("Value"):Connect(function()
+local count=ammo.Value
+local before=ammoLast ammoLast=count
+local loading=values:FindFirstChild("Reloading")
+if not before or count>=before or (loading and loading:IsA("BoolValue") and loading.Value) then return end
+if tool~=activeTool or tool~=equippedGun() then return end
+if recoilBinding and recoilBinding.state and typeof(recoilBinding.state.firePos)=="Instance" and recoilBinding.state.firePos:IsDescendantOf(tool) then
+local tickValue=recoilBinding.state.lastFireTick
+if type(tickValue)=="number" then
+if tickValue==lastShotTick then return end
+lastShotTick=tickValue
+end
+end
+stats.shotEvents=(stats.shotEvents or 0)+1
+shotVisual(tool)
+end))
+end
+end
+local function restoreView()
+for part,rec in pairs(viewSaved) do
+if part.Parent then
+if part:IsA("BasePart") then
+if part.Color==rec.applied then part.Color=rec.original end
+elseif part:IsA("BodyColors") then
+if part.LeftArmColor3==rec.leftApplied then part.LeftArmColor3=rec.leftOriginal end
+if part.RightArmColor3==rec.rightApplied then part.RightArmColor3=rec.rightOriginal end
+end
+end
+end
+viewSaved={} currentView=nil
+end
+local viewColors={
+["Azul bebê"]=Color3.fromRGB(125,209,255),["Roxo"]=Color3.fromRGB(153,99,235),
+["Rosa"]=Color3.fromRGB(255,120,190),["Verde"]=Color3.fromRGB(100,245,145),
+["Vermelho"]=Color3.fromRGB(255,90,95),["Branco"]=Color3.fromRGB(245,245,255),
+["Preto"]=Color3.fromRGB(30,30,35)
+}
+local function drawViewModel(cam)
+if not S.viewColorOn then
+if currentView then restoreView() end
+stats.viewmodelParts=0
+return
+end
+local vm=cam:FindFirstChild("ViewModel")
+if vm~=currentView then restoreView() currentView=vm end
+if not vm then stats.viewmodelParts=0 return end
+local col
+if S.viewPreset=="RGB" then col=Color3.fromHSV((os.clock()*S.viewRGBSpeed/100)%1,.8,1)
+elseif S.viewPreset=="Personalizado" then col=S.viewColor
+else col=viewColors[S.viewPreset] or S.viewColor end
+local left=S.viewSeparate and S.viewLeft or col
+local right=S.viewSeparate and S.viewRight or col
+local arms={}
+for _,part in ipairs(vm:GetChildren()) do
+if part:IsA("BasePart") then
+local name=part.Name
+local want
+if name=="Left Arm" or name=="LeftHand" or name=="LeftLowerArm" or name=="LeftUpperArm" then want=left
+elseif name=="Right Arm" or name=="RightHand" or name=="RightLowerArm" or name=="RightUpperArm" then want=right end
+if want then
+local x=viewSaved[part]
+if not x then x={original=part.Color} viewSaved[part]=x end
+table.insert(arms,{part=part,want=want,rec=x})
+end
+end
+end
+local bc=vm:FindFirstChildOfClass("BodyColors")
+if bc then
+local x=viewSaved[bc]
+if not x then x={leftOriginal=bc.LeftArmColor3,rightOriginal=bc.RightArmColor3} viewSaved[bc]=x end
+bc.LeftArmColor3=left bc.RightArmColor3=right
+x.leftApplied=left x.rightApplied=right
+end
+for _,a in ipairs(arms) do a.part.Color=a.want a.rec.applied=a.want end
+local count=#arms
+stats.viewmodelParts=count stats.viewmodelPreset=S.viewPreset
+end
+-- FPS Boost: alterações gráficas locais, independentes e reversíveis.
+do
+local function initializeFPSBoost()
+local lighting=game:GetService("Lighting")
+local original={}
+local queue,head,tail={},1,0
+local seen=setmetatable({},{__mode="k"})
+local restoreQueue,restoreIndex={},1
+local phase="off"
+local activeRoot,activeConfig,activeSignature
+local addedConnections={}
+local scanned,changed,skipped=0,0,0
+local contentOK,emptyContent=pcall(function() return Content.none end)
+local flags={"antiLagOn","fpsNoShadows","fpsNoReflections","fpsLowParticles","fpsLowEffects","fpsPerformance","fpsWhiteWeapons"}
+local presets={
+Low={fpsLowParticles=true,fpsPerformance=true},
+Medium={fpsNoShadows=true,fpsNoReflections=true,fpsLowParticles=true,fpsLowEffects=true,fpsPerformance=true},
+Extreme={antiLagOn=true,fpsNoShadows=true,fpsNoReflections=true,fpsLowParticles=true,fpsLowEffects=true,fpsPerformance=true,fpsWhiteWeapons=true}
+}
+local function config()
+local chosen=presets[S.fpsPreset]
+local cfg={}
+for _,key in ipairs(flags) do
+if antiLagVisual.suspended then cfg[key]=false
+elseif chosen then cfg[key]=chosen[key]==true
+else cfg[key]=S[key]==true end
+end
+cfg.limit=math.clamp(tonumber(S.fpsUpdateLimit) or 12,5,30)
+return cfg
+end
+local function graphicsSignature(c)
+local t={}
+for i=1,5 do t[i]=c[flags[i]] and "1" or "0" end
+return table.concat(t)
+end
+local function signature(c)
+return graphicsSignature(c)..(c.fpsPerformance and ("1:"..c.limit) or "0")..(c.fpsWhiteWeapons and "W1" or "W0")
+end
+local function anyGraphics(c)
+return c.antiLagOn or c.fpsNoShadows or c.fpsNoReflections or c.fpsLowParticles or c.fpsLowEffects
+end
+local function anyBoost(c)
+return anyGraphics(c) or c.fpsPerformance or c.fpsWhiteWeapons
+end
+local function updateStatus()
+local names={off="Desativado",applying="Aplicando",active="Ativo",restoring="Restaurando"}
+local mode=antiLagVisual.suspended and "Restaurado (pausado)" or tostring(S.fpsPreset or "Personalizado")
+local status=phase=="off" and (antiLagVisual.performance or antiLagVisual.whiteWeapons) and "Otimização ativa" or names[phase]
+antiLagVisual.status=string.format("%s | %s | Analisados: %d | Alterados: %d | Falhas: %d",mode,status,scanned,changed,skipped)
+stats.antiLagPhase=phase
+stats.antiLagScanned=scanned
+stats.antiLagChanged=changed
+stats.antiLagSkipped=skipped
+stats.fpsBoostMode=mode
+stats.fpsBoostPerformance=antiLagVisual.performance
+end
+local function track(obj,key,value)
+local ok,current=pcall(function() return obj[key] end)
+if not ok then skipped+=1 return false end
+if current==value then return true end
+local wrote=pcall(function() obj[key]=value end)
+if not wrote then skipped+=1 return false end
+local entries=original[obj]
+if not entries then entries={} original[obj]=entries changed+=1 end
+entries[#entries+1]={key=key,original=current,applied=value}
+return true
+end
+local function restoreObject(obj)
+local entries=original[obj]
+if not entries then return end
+for i=#entries,1,-1 do
+local entry=entries[i]
+local ok=pcall(function()
+if obj.Parent and obj[entry.key]==entry.applied then obj[entry.key]=entry.original end
+end)
+if not ok then skipped+=1 end
+end
+original[obj]=nil
+changed=math.max(0,changed-1)
+end
+local function excluded(node)
+local n=node.Name
+return node:IsA("Tool") or node:IsA("Camera") or n=="Characters"
+or n=="ViewModels" or n=="Filter" or n:find("CriminalityHub",1,true)==1
+or (node:IsA("Model") and node:FindFirstChildOfClass("Humanoid")~=nil)
+end
+local function sceneryPart(obj)
+local part=obj:IsA("BasePart") and obj or obj:FindFirstAncestorWhichIsA("BasePart")
+if not part or not part.Anchored or part.Transparency>=1 then return nil end
+local node=part
+while node and node~=activeRoot do
+if excluded(node) then return nil end
+node=node.Parent
+end
+if node~=activeRoot then return nil end
+return part
+end
+-- Só reduz partículas com indicação de decoração; mantém fumaça, armas, alarmes e sinais de jogo.
+local decorativeNames={"decor","ambient","foliage","leaves","pollen","confetti","sparkles","flower"}
+local gameplayNames={"smoke","fog","flash","fire","explosion","weapon","bullet","blood","gas","muzzle","hit","poison","blind","stun","combat","zombie","infect","damage","warning","signal","objective","alarm","grenade","bomb","hazard"}
+local function containsAny(name,words)
+for _,word in ipairs(words) do if name:find(word,1,true) then return true end end
+return false
+end
+local function isDecorative(obj)
+local qualifying=false
+local node=obj
+while node and node~=activeRoot do
+local name=node.Name:lower()
+if containsAny(name,gameplayNames) then return false end
+if containsAny(name,decorativeNames) then qualifying=true end
+node=node.Parent
+end
+return qualifying and node==activeRoot
+end
+local function clay(obj)
+if obj:IsA("BasePart") then
+-- Preserva as propriedades físicas efetivas antes da alteração visual.
+local needsMaterial=obj.Material~=Enum.Material.SmoothPlastic or obj.MaterialVariant~=""
+local physicalOK=true
+if needsMaterial and obj.CustomPhysicalProperties==nil then
+local ok,physical=pcall(function() return obj.CurrentPhysicalProperties end)
+physicalOK=ok and physical~=nil and track(obj,"CustomPhysicalProperties",physical)
+end
+if needsMaterial and physicalOK then
+track(obj,"MaterialVariant","")
+track(obj,"Material",Enum.Material.SmoothPlastic)
+end
+if obj:IsA("MeshPart") then track(obj,"TextureID","") end
+elseif obj:IsA("Decal") or obj:IsA("Texture") then
+track(obj,"Transparency",1)
+elseif obj:IsA("SpecialMesh") then
+track(obj,"TextureId","")
+elseif obj:IsA("SurfaceAppearance") and contentOK and emptyContent~=nil then
+for _,key in ipairs({"ColorMapContent","NormalMapContent","RoughnessMapContent","MetalnessMapContent","EmissiveMaskContent"}) do
+track(obj,key,emptyContent)
+end
+end
+end
+local function apply(obj)
+local c=activeConfig
+if obj.Parent==lighting then
+-- Não mexe em desfoque, correção de cor ou efeitos da câmera.
+if c.fpsLowEffects and (obj:IsA("BloomEffect") or obj:IsA("SunRaysEffect")) and not containsAny(obj.Name:lower(),gameplayNames) then
+track(obj,"Enabled",false)
+end
+return
+end
+if not sceneryPart(obj) then return end
+if c.antiLagOn then clay(obj) end
+if obj:IsA("BasePart") then
+if c.fpsNoShadows then track(obj,"CastShadow",false) end
+if c.fpsNoReflections then track(obj,"Reflectance",0) end
+elseif c.fpsLowParticles and obj:IsA("ParticleEmitter") and isDecorative(obj) then
+track(obj,"Rate",obj.Rate*.25)
+elseif c.fpsLowEffects and obj:IsA("Sparkles") and isDecorative(obj) then
+track(obj,"Enabled",false)
+end
+end
+local function enqueue(obj)
+if not obj or seen[obj] or excluded(obj) then return end
+seen[obj]=true
+tail+=1
+queue[tail]=obj
+end
+local function disconnect()
+for _,conn in ipairs(addedConnections) do conn:Disconnect() end
+table.clear(addedConnections)
+end
+local function start(root,c,sig)
+phase="applying"
+activeRoot=root
+activeConfig=c
+activeSignature=sig
+queue,head,tail={},1,0
+seen=setmetatable({},{__mode="k"})
+scanned,changed,skipped=0,0,0
+if c.fpsNoShadows then track(lighting,"GlobalShadows",false) end
+if c.fpsNoReflections then track(lighting,"EnvironmentSpecularScale",0) end
+addedConnections[#addedConnections+1]=root.DescendantAdded:Connect(enqueue)
+for _,child in ipairs(root:GetChildren()) do enqueue(child) end
+if c.fpsLowEffects then
+addedConnections[#addedConnections+1]=lighting.ChildAdded:Connect(enqueue)
+for _,child in ipairs(lighting:GetChildren()) do enqueue(child) end
+end
+updateStatus()
+end
+local function stop()
+disconnect()
+queue,head,tail={},1,0
+seen=setmetatable({},{__mode="k"})
+restoreQueue,restoreIndex={},1
+for obj in pairs(original) do restoreQueue[#restoreQueue+1]=obj end
+phase="restoring"
+activeRoot,activeConfig,activeSignature=nil,nil,nil
+updateStatus()
+end
+local function graphicsStep(c)
+local desired=anyGraphics(c)
+if phase=="off" and not desired then return end
+local root=Workspace:FindFirstChild("Map") or Workspace
+local sig=graphicsSignature(c)
+if (phase=="applying" or phase=="active") and (not desired or root~=activeRoot or activeSignature~=sig) then stop() end
+if phase=="restoring" then
+local started=os.clock()
+local budget=0
+while restoreIndex<=#restoreQueue and budget<240 and os.clock()-started<.003 do
+restoreObject(restoreQueue[restoreIndex])
+restoreIndex+=1
+budget+=1
+end
+if restoreIndex>#restoreQueue then
+restoreQueue,restoreIndex={},1
+phase="off"
+end
+updateStatus()
+return
+end
+if phase=="off" then
+if desired then start(root,c,sig) else return end
+end
+if phase=="active" and head>tail then return end
+if head<=tail then
+local started=os.clock()
+local budget=0
+phase="applying"
+while head<=tail and budget<180 and os.clock()-started<.003 do
+local obj=queue[head]
+queue[head]=nil
+head+=1
+budget+=1
+if obj and obj.Parent and (obj:IsDescendantOf(activeRoot) or obj.Parent==lighting) then
+scanned+=1
+local ok=pcall(apply,obj)
+if not ok then skipped+=1 end
+if obj.Parent~=lighting then
+for _,child in ipairs(obj:GetChildren()) do enqueue(child) end
+end
+end
+end
+end
+if head>tail then
+queue,head,tail={},1,0
+phase="active"
+end
+updateStatus()
+end
+
+-- White Weapons: aparência local das armas próprias, equipadas por outros personagens e no chão.
+-- Não altera dano, visibilidade de peças físicas, geometria ou propriedades físicas.
+local weaponSaved={}
+local nextWeaponScan=0
+local weaponActive=false
+local white=Color3.fromRGB(255,255,255)
+local bodyNames={
+head=true,torso=true,uppertorso=true,lowertorso=true,humanoidrootpart=true,
+leftarm=true,rightarm=true,lefthand=true,righthand=true,leftupperarm=true,rightupperarm=true,
+leftlowerarm=true,rightlowerarm=true,leftleg=true,rightleg=true,leftupperleg=true,rightupperleg=true,
+leftlowerleg=true,rightlowerleg=true,leftfoot=true,rightfoot=true,larmholder=true,rarmholder=true
+}
+local utilityNames={"radio","medkit","bandage","lockpick","money","food","flashlight","phone","potion","battery"}
+local meleeNames={"katana","bat","bastao","bastão","knife","crowbar","machete","axe","hammer","shovel","pipe","sword","spear","chainsaw","baton","knuckles","club","cleaver","dagger","rambo"}
+local gunNames={"pistol","revolver","shotgun","rifle","smg","uzi","glock","akm","ak47","ak74","m4a1","mp5","g17","g-17","beretta","deagle","sniper","carbine","ithaca","m1911","fn-fal","ump-45","mp7","sawn-off","sawnoff"}
+local function compactName(value)
+return tostring(value):lower():gsub("[%s%p_]","")
+end
+local function visualPart(part)
+if not part:IsA("BasePart") or part.Transparency>=1 then return false end
+local n=compactName(part.Name)
+if bodyNames[n] or n:find("armholder",1,true) or n:find("hitbox",1,true)
+or n:find("muzzle",1,true) or n:find("firepos",1,true)
+or n:find("bullet",1,true) or n:find("sight",1,true) or n:find("reticle",1,true) then return false end
+return true
+end
+local function excludedWeaponName(name)
+return name:find("fist",1,true)~=nil or containsAny(name,utilityNames)
+end
+local function isWeaponName(name,catalog)
+name=tostring(name):lower()
+if excludedWeaponName(name) then return false end
+return catalog[name]==true or containsAny(name,meleeNames) or containsAny(name,gunNames)
+end
+local function weaponObject(obj,catalog)
+if not obj or not (obj:IsA("Tool") or obj:IsA("Model") or obj:IsA("BasePart")) then return false end
+if obj:IsA("Model") and obj:FindFirstChildOfClass("Humanoid") then return false end
+if excludedWeaponName(obj.Name:lower()) then return false end
+local gun=obj:FindFirstChild("IsGun")
+return isWeaponName(obj.Name,catalog) or obj:FindFirstChild("WeaponHandle",true)~=nil
+or (gun and gun:IsA("BoolValue") and gun.Value==true) or false
+end
+local function weaponTool(tool,catalog)
+return tool~=nil and tool:IsA("Tool") and weaponObject(tool,catalog)
+end
+local function collectGroundWeapons(catalog)
+local result,seen={},{}
+local function add(obj,depth)
+if seen[obj] then return end
+seen[obj]=true
+if weaponObject(obj,catalog) then
+result[#result+1]=obj
+return
+end
+-- Modelos de coleta às vezes agrupam a arma reconhecível em um modelo interno.
+-- Não colore um objeto genérico que não tenha sido identificado como arma.
+if depth<2 and (obj:IsA("Model") or obj:IsA("Folder")) and not (obj:IsA("Model") and obj:FindFirstChildOfClass("Humanoid")) then
+for _,child in ipairs(obj:GetChildren()) do add(child,depth+1) end
+end
+end
+local filter=Workspace:FindFirstChild("Filter")
+local dropped=filter and filter:FindFirstChild("SpawnedTools")
+if dropped then for _,obj in ipairs(dropped:GetChildren()) do add(obj,0) end end
+-- Roblox também permite que ferramentas jogadas fora fiquem diretamente no Workspace.
+for _,obj in ipairs(Workspace:GetChildren()) do
+if obj:IsA("Tool") then add(obj,0) end
+end
+return result
+end
+-- DisplayItems.<arma>.Parts.<parte>.Model é o modelo renderizado da arma no corpo.
+-- Usa somente modelos já replicados e explicitamente vinculados ao personagem.
+local function collectDisplayWeapons(character,catalog)
+local result={}
+local display=character and character:FindFirstChild("DisplayItems")
+if not display then return result end
+for _,item in ipairs(display:GetChildren()) do
+if isWeaponName(item.Name,catalog) then
+local modelValue=item:FindFirstChild("Model")
+local model=modelValue and modelValue:IsA("ObjectValue") and modelValue.Value
+if model and (model:IsA("Model") or model:IsA("BasePart")) and model:IsDescendantOf(character)
+and (model:IsDescendantOf(item) or (model:IsA("Model") and not model:FindFirstChildOfClass("Humanoid"))) then
+result[#result+1]=model
+else
+local parts=item:FindFirstChild("Parts")
+if parts and parts:IsDescendantOf(display) then result[#result+1]=parts end
+end
+end
+end
+return result
+end
+local function meshKey(part)
+if part:IsA("MeshPart") then return part.MeshId~="" and part.MeshId or nil end
+local mesh=part:FindFirstChildOfClass("SpecialMesh")
+return mesh and mesh.MeshId~="" and mesh.MeshId or nil
+end
+local function writeWeapon(obj,key,value)
+local ok,current=pcall(function() return obj[key] end)
+if not ok then return false end
+local saved=weaponSaved[obj]
+local rec=saved and saved.byKey[key]
+if rec and current~=rec.applied then rec.original=current end
+if current==value then return true end
+local wrote=pcall(function() obj[key]=value end)
+if not wrote then return false end
+if not rec then
+if not saved then saved={byKey={},order={}} weaponSaved[obj]=saved end
+rec={key=key,original=current,applied=value}
+saved.byKey[key]=rec
+saved.order[#saved.order+1]=rec
+else rec.applied=value end
+return true
+end
+local function restoreWeaponObject(obj)
+local rec=weaponSaved[obj]
+if not rec then return end
+for i=#rec.order,1,-1 do
+local entry=rec.order[i]
+pcall(function()
+if obj.Parent and obj[entry.key]==entry.applied then obj[entry.key]=entry.original end
+end)
+end
+weaponSaved[obj]=nil
+end
+local function restoreWeapons()
+for obj in pairs(weaponSaved) do restoreWeaponObject(obj) end
+stats.fpsWhiteWeaponsParts=0
+stats.fpsWhiteWeaponsSkipped=0
+stats.fpsWhiteGroundWeapons=0
+stats.fpsWhiteGroundParts=0
+stats.fpsWhiteOtherWeapons=0
+stats.fpsWhiteDisplayWeapons=0
+stats.fpsWhiteDisplayParts=0
+antiLagVisual.weaponStatus="White Weapons desativado; aparência original restaurada."
+weaponActive=false
+nextWeaponScan=0
+end
+local function whitenPart(part,seenObjects)
+if not visualPart(part) then return 0,0 end
+local failed=0
+local function set(obj,key,value)
+seenObjects[obj]=true
+if not writeWeapon(obj,key,value) then failed+=1 end
+end
+set(part,"Color",white)
+set(part,"Reflectance",0)
+if part:IsA("PartOperation") then set(part,"UsePartColor",true) end
+if part:IsA("MeshPart") then
+set(part,"TextureID","")
+if contentOK and emptyContent~=nil then set(part,"TextureContent",emptyContent) end
+end
+for _,item in ipairs(part:GetChildren()) do
+if item:IsA("SpecialMesh") then
+set(item,"TextureId","")
+set(item,"VertexColor",Vector3.new(1,1,1))
+elseif item:IsA("Decal") or item:IsA("Texture") then
+set(item,"Transparency",1)
+elseif item:IsA("SurfaceAppearance") then
+set(item,"Color",white)
+if contentOK and emptyContent~=nil then
+for _,key in ipairs({"ColorMapContent","NormalMapContent","RoughnessMapContent","MetalnessMapContent","EmissiveMaskContent"}) do
+set(item,key,emptyContent)
+end
+end
+end
+end
+return 1,failed
+end
+local function isWeaponViewPart(part,vm,tool,meshes,names)
+if not visualPart(part) then return false end
+local mesh=meshKey(part)
+if mesh and meshes[mesh] then return true end
+local partName=compactName(part.Name)
+if partName=="weaponhandle" then return true end
+if names[partName] and partName~="part" and partName~="meshpart" and partName~="handle" then return true end
+local node=part.Parent
+while node and node~=vm do
+local name=compactName(node.Name)
+if name==compactName(tool.Name) or name=="weapon" or name=="weaponmodel" or name=="gunmodel" or name=="gun" then return true end
+node=node.Parent
+end
+return false
+end
+local function weaponWhiteStep(enabled,cam)
+if not enabled then
+if weaponActive or next(weaponSaved)~=nil then restoreWeapons() end
+return
+end
+weaponActive=true
+local now=os.clock()
+if now<nextWeaponScan then return end
+nextWeaponScan=now+.45
+local catalog={}
+for _,name in ipairs(skinBrowser.names or {}) do catalog[tostring(name):lower()]=true end
+local ch=LocalPlayer.Character
+local equipped=ch and ch:FindFirstChildOfClass("Tool")
+local backpack=LocalPlayer:FindFirstChildOfClass("Backpack")
+local tools={}
+local function collect(root)
+if root then for _,item in ipairs(root:GetChildren()) do
+if weaponTool(item,catalog) then tools[#tools+1]=item end
+end end
+end
+collect(ch)
+collect(backpack)
+-- Apenas ferramentas equipadas e replicadas no personagem, sem ler mochilas alheias.
+local otherCount=0
+local displayWeapons=collectDisplayWeapons(ch,catalog)
+for _,other in ipairs(Players:GetPlayers()) do
+if other~=LocalPlayer then
+local character=other.Character
+if character and character:IsDescendantOf(Workspace) then
+local held=character:FindFirstChildOfClass("Tool")
+if weaponTool(held,catalog) then
+tools[#tools+1]=held
+otherCount+=1
+end
+for _,model in ipairs(collectDisplayWeapons(character,catalog)) do
+displayWeapons[#displayWeapons+1]=model
+end
+end
+end
+end
+local seenObjects,meshes,names={},{},{}
+local total,skippedCount,groundParts,displayParts=0,0,0,0
+local function process(obj,belongsToEquipped,isGround,isDisplay)
+if not visualPart(obj) or seenObjects[obj] then return end
+local count,failed=whitenPart(obj,seenObjects)
+total+=count skippedCount+=failed
+if isGround then groundParts+=count end
+if isDisplay then displayParts+=count end
+if belongsToEquipped then
+local key=meshKey(obj)
+if key then meshes[key]=true end
+names[compactName(obj.Name)]=true
+end
+end
+for _,tool in ipairs(tools) do
+for _,obj in ipairs(tool:GetDescendants()) do process(obj,tool==equipped,false) end
+end
+for _,root in ipairs(displayWeapons) do
+if root:IsA("BasePart") then process(root,false,false,true) end
+for _,obj in ipairs(root:GetDescendants()) do process(obj,false,false,true) end
+end
+local ground=collectGroundWeapons(catalog)
+for _,root in ipairs(ground) do
+if root:IsA("BasePart") then process(root,false,true) end
+for _,obj in ipairs(root:GetDescendants()) do process(obj,false,true) end
+end
+local vm=cam and cam:FindFirstChild("ViewModel")
+if vm and weaponTool(equipped,catalog) then
+for _,obj in ipairs(vm:GetDescendants()) do
+if isWeaponViewPart(obj,vm,equipped,meshes,names) then
+local count,failed=whitenPart(obj,seenObjects)
+total+=count skippedCount+=failed
+end
+end
+end
+-- Mantém armas descartadas brancas; restaura modelos que saírem dos grupos reconhecidos.
+for obj in pairs(weaponSaved) do
+if not seenObjects[obj] then restoreWeaponObject(obj) end
+end
+stats.fpsWhiteWeaponsParts=total
+stats.fpsWhiteWeaponsSkipped=skippedCount
+stats.fpsWhiteGroundWeapons=#ground
+stats.fpsWhiteGroundParts=groundParts
+stats.fpsWhiteOtherWeapons=otherCount
+stats.fpsWhiteDisplayWeapons=#displayWeapons
+stats.fpsWhiteDisplayParts=displayParts
+antiLagVisual.weaponStatus=string.format("White Weapons: %d peças | %d no chão | %d equipadas | %d no corpo | %d propriedades não alteradas",total,#ground,otherCount,#displayWeapons,skippedCount)
+end
+
+-- Monitor independente da taxa de atualização dos overlays.
+local fpsLabel=Instance.new("TextLabel")
+fpsLabel.Name="FPSBoostMonitor"
+fpsLabel.AnchorPoint=Vector2.new(0,1)
+fpsLabel.Position=UDim2.new(0,12,1,-14)
+fpsLabel.Size=UDim2.fromOffset(252,28)
+fpsLabel.BackgroundColor3=Color3.fromRGB(15,18,22)
+fpsLabel.BackgroundTransparency=.24
+fpsLabel.BorderSizePixel=0
+fpsLabel.TextColor3=Color3.fromRGB(190,255,206)
+fpsLabel.Font=Enum.Font.GothamMedium
+fpsLabel.TextSize=13
+fpsLabel.TextXAlignment=Enum.TextXAlignment.Center
+fpsLabel.Visible=false
+fpsLabel.Parent=gui
+local corner=Instance.new("UICorner")
+corner.CornerRadius=UDim.new(0,5)
+corner.Parent=fpsLabel
+local windowSeconds,windowFrames=0,0
+local liveFPS,liveMS
+local before,after,benchmark
+local function compare()
+if not before and not after then return "Nenhuma medição feita." end
+if before and not after then return string.format("Antes: %.1f FPS | Faça a medição depois.",before.fps) end
+if after and not before then return string.format("Depois: %.1f FPS | Faça a medição antes.",after.fps) end
+return string.format("Antes: %.1f FPS | Depois: %.1f FPS | Diferença: %+.1f%%",before.fps,after.fps,(after.fps/before.fps-1)*100)
+end
+function antiLagVisual.beginBenchmark(kind)
+if benchmark then Library:Notify("Já existe uma medição em andamento.",3) return end
+local c=config()
+if phase=="applying" or phase=="restoring" or (not anyGraphics(c) and phase~="off") then
+Library:Notify("Aguarde a aplicação/restauração terminar.",3) return
+end
+if kind=="before" and anyBoost(c) then Library:Notify("Use Restore Graphics antes de medir o FPS inicial.",4) return end
+if kind=="after" and not anyBoost(c) then Library:Notify("Ative um preset ou uma otimização antes de medir.",4) return end
+if kind=="after" and anyGraphics(c) and (phase~="active" or activeSignature~=graphicsSignature(c)) then
+Library:Notify("Aguarde o FPS Boost concluir a aplicação.",3) return
+end
+benchmark={kind=kind,signature=signature(c),elapsed=0,frames=0}
+Library:Notify("Benchmark de 5 segundos: mantenha câmera e posição comparáveis.",4)
+end
+function antiLagVisual.showBenchmark()
+Library:Notify(compare(),6)
+end
+local function monitor(dt,c)
+local visible=S.fpsCounter==true or S.fpsFrameTime==true or benchmark~=nil
+fpsLabel.Visible=visible
+if not visible then windowSeconds,windowFrames=0,0 return end
+if type(dt)~="number" or dt<=0 or dt~=dt then return end
+windowSeconds+=dt
+windowFrames+=1
+if windowSeconds>=.5 then
+liveFPS=windowFrames/windowSeconds
+liveMS=1000*windowSeconds/windowFrames
+stats.fpsCurrent=liveFPS
+stats.fpsFrameTimeMs=liveMS
+windowSeconds,windowFrames=0,0
+end
+if benchmark then
+if signature(c)~=benchmark.signature or phase=="applying" or phase=="restoring" then
+benchmark=nil
+Library:Notify("Medição cancelada: as otimizações mudaram.",3)
+else
+benchmark.elapsed+=dt
+benchmark.frames+=1
+if benchmark.elapsed>=5 then
+local result={fps=benchmark.frames/benchmark.elapsed,ms=1000*benchmark.elapsed/benchmark.frames}
+if benchmark.kind=="before" then before=result after=nil stats.fpsBenchmarkBefore=result.fps stats.fpsBenchmarkAfter=nil
+else after=result stats.fpsBenchmarkAfter=result.fps end
+benchmark=nil
+Library:Notify(compare(),6)
+end
+end
+end
+local parts={}
+if S.fpsCounter then parts[#parts+1]=liveFPS and string.format("FPS: %.0f",liveFPS) or "FPS: —" end
+if S.fpsFrameTime then parts[#parts+1]=liveMS and string.format("%.1f ms/quadro",liveMS) or "— ms/quadro" end
+if benchmark then parts[#parts+1]=string.format("Teste %d s",math.max(0,math.ceil(5-benchmark.elapsed))) end
+local text=table.concat(parts,"  |  ")
+if fpsLabel.Text~=text then fpsLabel.Text=text end
+fpsLabel.Visible=#parts>0
+end
+local lastMode
+function antiLagVisual.step(dt,cam)
+local c=config()
+antiLagVisual.performance=c.fpsPerformance
+antiLagVisual.whiteWeapons=c.fpsWhiteWeapons
+antiLagVisual.updateLimit=c.limit
+graphicsStep(c)
+weaponWhiteStep(c.fpsWhiteWeapons,cam)
+local mode=(antiLagVisual.suspended and "paused" or tostring(S.fpsPreset))..signature(c)
+if lastMode~=mode then lastMode=mode updateStatus() end
+monitor(dt,c)
+end
+function antiLagVisual.cleanup()
+restoreWeapons()
+antiLagVisual.whiteWeapons=false
+disconnect()
+for obj in pairs(original) do restoreObject(obj) end
+queue,head,tail={},1,0
+restoreQueue,restoreIndex={},1
+activeRoot,activeConfig,activeSignature=nil,nil,nil
+phase="off"
+antiLagVisual.performance=false
+benchmark=nil
+fpsLabel:Destroy()
+updateStatus()
+end
+updateStatus()
+end
+initializeFPSBoost()
+end
+local function runExtras(cam)
+refreshNative()
+refreshTool()
+drawHit(cam)
+drawTrails()
+drawViewModel(cam)
+end
+local function cleanupExtras()
+antiLagVisual.cleanup()
+clearTool()
+clearNative()
+restoreView()
+for i=#trails,1,-1 do removeTrail(i) end
+for _,snd in pairs(soundCache) do if snd.Parent then snd:Destroy() end end
+mutedGroup:Destroy()
+extraFolder:Destroy()
+end
+
+local lastErrors={}
+local function checked(key,fn,...)
+local success,result=pcall(fn,...)
+if not success then
+stats.errors=stats.errors+1
+stats.lastError=tostring(result)
+if not lastErrors[key] or os.clock()-lastErrors[key]>5 then
+lastErrors[key]=os.clock()
+warn("[SN] "..key..": "..tostring(result))
+end
+end
+return success,result
+end
+local accum=0
+local renderName="CriminalityHubV67ClientOverlay"
+local function render(dt)
+if not alive then return end
+local cam=Workspace.CurrentCamera
+if not cam then return end
+checked("FPS Boost",antiLagVisual.step,dt,cam)
+checked("recoil",applyRecoil,cam)
+checked("aim",aimStep,dt)
+checked("auto lockpick",lockpickAuto.step)
+checked("cursor FOV",aimFov.draw,cam)
+accum=accum+dt
+local visualRate=S.performance and math.min(S.espRate,15) or S.espRate
+if antiLagVisual.performance then visualRate=math.min(visualRate,antiLagVisual.updateLimit or 12) end
+local interval=1/math.max(visualRate,1)
+if accum<interval then return end
+accum=0
+begin(fovPool)
+local center=cam.ViewportSize/2
+if S.recoilOn and S.recoilStatus then label(fovPool,Vector2.new(center.X,cam.ViewportSize.Y*.71),"RECUO "..S.recoilStrength.."% | "..stats.recoilWeapon.." | "..stats.recoilStatus,stats.recoilReady and Color3.fromRGB(125,255,175) or Color3.fromRGB(255,200,90),0,12) end
+if target and targetPart and targetPart.Parent and S.aim then
+local pt,front=screen(cam,aimPosition(targetPart))
+if front then
+if S.targetMarker then
+line(fovPool,pt-Vector2.new(S.markerSize,0),pt+Vector2.new(S.markerSize,0),S.markerColor,2,0)
+line(fovPool,pt-Vector2.new(0,S.markerSize),pt+Vector2.new(0,S.markerSize),S.markerColor,2,0)
+end
+if S.targetInfo then label(fovPool,pt+Vector2.new(0,18),target.DisplayName.." | "..S.part,S.markerColor,0) end
+if S.predOn and S.predMarker and prediction.point and prediction.part==targetPart then
+local future,pfront,pon=screen(cam,prediction.point)
+if pfront and pon then
+local col=S.predColor
+line(fovPool,pt,future,col,1,.35)
+circle(fovPool,future,math.max(4,S.markerSize*.65),16,col,2,0)
+dot(fovPool,future,2,col,0)
+label(fovPool,future+Vector2.new(0,-15),string.format("PRED %.1f st",stats.predictionOffset or 0),col,0,11)
+end
+end
+end
+end
+if S.lockpickStatus and S.lockpickEnabled then
+local y=cam.ViewportSize.Y*.85
+label(fovPool,Vector2.new(center.X,y),"LOCKPICK | "..lockpickAuto.status,Color3.fromRGB(130,245,170),0,12)
+end
+finish(fovPool)
+local activeHighlights=0
+for p,r in pairs(records) do
+local good,result=checked("player highlight",drawHighlight,p,r,cam)
+if good and result then activeHighlights=activeHighlights+1 end
+checked("player ESP",drawPlayer,p,r,cam)
+end
+stats.playerHighlights=activeHighlights
+checked("safe ESP",drawSafes,cam,activeHighlights)
+checked("world ESP",drawWorld,cam,activeHighlights,stats.safeActiveHighlights or 0)
+checked("crosshair",drawCrosshair,cam)
+checked("admin monitor",drawAdmin)
+checked("extras",runExtras,cam)
+checked("skin local",skinBrowser.update)
+end
+cleanup=function()
+if not alive then return end
+alive=false
+RunService:UnbindFromRenderStep(renderName)
+RunService:UnbindFromRenderStep(recoilSampleName)
+recoilGeneration=recoilGeneration+1 recoilBinding=nil recoilSample=nil
+for _,c in ipairs(connections) do c:Disconnect() end
+for p in pairs(records) do removePlayer(p) end
+clearAllSafes()
+clearAllWorld()
+cleanupExtras()
+lockpickAuto.cleanup()
+env.CriminalityHubV67Lockpick=nil
+skinBrowser.reset()
+skinBrowser.close()
+env.CriminalityHubV67SkinBrowser=nil
+gui:Destroy()
+folder:Destroy()
+env.CriminalityHubV67Cleanup=nil
+env.CriminalityHubV67State=nil
+env.CriminalityHubV67Stats=nil
+end
+env.CriminalityHubV67Cleanup=cleanup
+RunService:BindToRenderStep(recoilSampleName,Enum.RenderPriority.Camera.Value-1,function(dt) checked("recoil sample",sampleRecoil,dt) end)
+RunService:BindToRenderStep(renderName,Enum.RenderPriority.Camera.Value+1,render)
+Library:Notify("Criminality Hub V6.7 carregado.",5)
+print("[SN] Teste FOV cursor: "..tostring(stats.fovCursorSelfTest))
+print("[SN] Teste de soltura do alvo: "..tostring(stats.aimReleaseSelfTest))
+print("[SN] Teste matemático da predição: "..tostring(stats.predictionSelfTest))
+print("[SN] Criminality Hub V6.7 pronto: "..tostring(#Players:GetPlayers()).." jogadores")
